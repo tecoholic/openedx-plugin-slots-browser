@@ -1,16 +1,11 @@
-@import "tailwindcss";
-@plugin "daisyui" {
-  themes: corporate --default, dark --prefersdark;
-}
+/*
+ * Site-specific layout on top of Paragon (core + light theme), which is imported in BaseLayout.
+ * Prefer Paragon components and utility classes; keep this file to glue that Paragon has no utility for.
+ */
 
 html,
 body {
   min-height: 100%;
-}
-
-body {
-  font-family: "Avenir Next", "Segoe UI Variable Text", "Trebuchet MS", "Gill Sans", sans-serif;
-  letter-spacing: 0.004em;
 }
 
 body.catalog-page {
@@ -20,128 +15,145 @@ body.catalog-page {
   flex-direction: column;
 }
 
-h1,
-h2,
-h3,
-h4,
-.card-title {
-  font-family: "Sora", "Avenir Next", "Franklin Gothic Medium", "Trebuchet MS", sans-serif;
-  letter-spacing: -0.018em;
-}
-
-code,
-pre,
-kbd,
-.datatable-top input[type="search"] {
-  font-family: "IBM Plex Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
-}
-
-a {
-  text-underline-offset: 2px;
-}
-
-.catalog-brand {
-  transition: transform 180ms ease;
-}
-
-.catalog-brand:hover {
-  transform: translateY(-1px);
-}
-
-.catalog-nav-link {
-  border-radius: 999px;
-  font-weight: 600;
-}
-
 .catalog-shell {
-  position: relative;
   flex: 1 0 auto;
+}
+
+.catalog-main {
+  min-width: 0;
 }
 
 .catalog-footer {
   margin-top: auto;
 }
 
-.catalog-main > * {
-  animation: section-rise 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.catalog-measure {
+  max-width: 48rem;
 }
 
-.catalog-main > *:nth-child(2) {
-  animation-delay: 40ms;
+/* Header */
+.catalog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
 }
 
-.catalog-main > *:nth-child(3) {
-  animation-delay: 80ms;
+.catalog-brand-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--pgn-color-primary-base);
+  background: var(--pgn-color-primary-100);
+  border: 1px solid var(--pgn-color-primary-200);
 }
 
-.catalog-main > *:nth-child(4) {
-  animation-delay: 120ms;
+.catalog-release-select {
+  width: 9rem;
 }
 
-@keyframes section-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+.catalog-search-slot {
+  flex-basis: 100%;
+}
+
+@media (min-width: 992px) {
+  .catalog-search-slot {
+    flex-basis: 0;
+    max-width: 36rem;
   }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
-.card {
-  transition: transform 190ms ease, box-shadow 190ms ease, border-color 190ms ease;
+.catalog-search-results {
+  z-index: 1040;
 }
 
-.card:hover {
+.catalog-search-list {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.catalog-search-list .dropdown-item {
+  white-space: normal;
+}
+
+.catalog-nav-link {
+  font-weight: var(--pgn-typography-font-weight-semi-bold, 600);
+}
+
+/* Sidebar */
+.catalog-sidebar-col {
+  width: 20rem;
+}
+
+.catalog-sidebar {
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+}
+
+.catalog-sidebar .collapsible-trigger {
+  font-size: var(--pgn-typography-font-size-sm, 0.875rem);
+  font-weight: var(--pgn-typography-font-weight-semi-bold, 600);
+  padding: 0.5rem;
+  border-radius: var(--pgn-size-border-radius-base, 0.375rem);
+}
+
+.catalog-sidebar .collapsible-trigger,
+.catalog-sidebar .collapsible-trigger:hover {
+  color: var(--pgn-color-gray-700);
+  text-decoration: none;
+}
+
+.catalog-sidebar .collapsible-trigger:hover {
+  background: var(--pgn-color-light-300);
+}
+
+.catalog-sidebar .collapsible-body {
+  margin-left: 0.75rem;
+  padding: 0.25rem 0 0.5rem 0.5rem;
+  border-left: 1px solid var(--pgn-color-light-500);
+}
+
+.catalog-sidebar-links .nav-link {
+  min-width: 0;
+}
+
+/* Keep long slot names (and the README-missing marker) inside the sidebar card. */
+.catalog-sidebar .nav-item {
+  max-width: 100%;
+}
+
+.catalog-sidebar .text-truncate {
+  min-width: 0;
+}
+
+/* Cards and badges */
+.catalog-card {
+  transition: box-shadow 190ms ease, transform 190ms ease;
+}
+
+.catalog-card:hover {
   transform: translateY(-2px);
 }
 
-.badge {
-  font-weight: 600;
+.catalog-stat-badge {
+  font-size: var(--pgn-typography-font-size-sm, 0.875rem);
+  padding: 0.35rem 0.6rem;
 }
 
-.btn {
-  letter-spacing: 0.01em;
-  @apply !shadow-none;
+.catalog-metric-value {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: var(--pgn-typography-font-weight-bold, 700);
 }
 
-
-.home-hero {
-  position: relative;
-  overflow: hidden;
+/* Tables */
+.catalog-table .pgn__data-table-layout-wrapper,
+.catalog-table .pgn__data-table-wrapper {
+  border: 0;
 }
 
-.metric-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.metric-card .stat-value {
-  font-size: 1.8rem;
-}
-
-.datatable-top {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 0.8rem;
-}
-
-.datatable-top input[type="search"] {
-  border-radius: 999px;
-  padding: 0.6rem 0.9rem;
-  min-width: 14rem;
-}
-
-.datatable-info {
-  display: none;
-}
-
-@media (max-width: 1023px) {
-  .catalog-main > * {
-    animation: none;
-  }
+.catalog-table td {
+  vertical-align: top;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,5 +161,25 @@ a {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Home */
+.catalog-hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.catalog-hero .lead {
+  color: var(--pgn-color-primary-100);
+}
+
+.catalog-chart {
+  position: relative;
+  height: 20rem;
+}
+
+@media (min-width: 576px) {
+  .catalog-chart {
+    height: 24rem;
   }
 }

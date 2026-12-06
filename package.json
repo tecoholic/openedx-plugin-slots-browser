@@ -21,20 +21,21 @@
     "sync:data": "cp data/plugin-slots.json src/data/plugin-slots.json && cp data/filters.json src/data/filters.json && cp data/events.json src/data/events.json && (cp data/releases.json src/data/releases.json 2>/dev/null || true) && (cp -r data/releases src/data 2>/dev/null || true) && (rm -rf src/data/releases/releases 2>/dev/null || true)"
   },
   "dependencies": {
-    "@iconify-json/tabler": "^1.2.26",
+    "@astrojs/react": "^4.4.2",
     "@octokit/rest": "^19.0.0",
-    "astro-icon": "^1.1.5",
+    "@openedx/paragon": "^23.24.0",
     "chart.js": "^4.5.1",
     "markdown-it": "^14.1.0",
-    "shiki": "^3.22.0",
-    "simple-datatables": "^10.2.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^6.8.9",
+    "shiki": "^3.22.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.18",
     "@types/node": "^20.0.0",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
     "astro": "^5.17.1",
-    "daisyui": "^5.5.18",
-    "tailwindcss": "^4.1.18",
     "ts-node": "^10.9.0",
     "tsx": "^4.21.0",
     "typescript": "^5.0.0"

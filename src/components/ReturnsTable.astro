@@ -1,4 +1,6 @@
 ---
+import StaticTable from './ui/StaticTable';
+
 interface FilterReturn {
   type: string;
   description: string;
@@ -12,25 +14,12 @@ const { returns } = Astro.props;
 ---
 
 {returns.length > 0 && (
-  <section class="space-y-3">
-    <h3 class="text-xl font-semibold">Return Values</h3>
-    <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
-      <table class="table table-zebra">
-        <thead>
-          <tr>
-            <th>Type</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          {returns.map((ret) => (
-            <tr>
-              <td><code>{ret.type}</code></td>
-              <td>{ret.description}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
+  <StaticTable
+    title="Return Values"
+    columns={[
+      { header: 'Type', key: 'type', code: true },
+      { header: 'Description', key: 'description' },
+    ]}
+    rows={returns}
+  />
 )}

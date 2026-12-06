@@ -10,6 +10,8 @@
     "strict": true,
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   },
   "include": ["src", "scripts"],
   "exclude": ["dist", "node_modules"]
