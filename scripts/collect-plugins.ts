@@ -1,9 +1,9 @@
 import { writeFileSync, mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { pathToFileURL } from 'url';
-import { octokit, getTextFile, type GitRef } from './lib/github.js';
+import { octokit, getTextFile, listDir, type GitRef } from './lib/github.js';
 import { resolveComponentVersions } from './lib/requirements.js';
-import { collectComponent, findPluginSlotsDir } from './collect-components.js';
+import { collectComponent } from './collect-components.js';
 
 export interface ComponentInfo {
   id: string;
@@ -124,19 +124,20 @@ export async function collectPlugins(opts?: {
         };
 
         let slotCount = 0;
-        const slotsDir = await findPluginSlotsDir({
+        const entries = await listDir({
           owner: 'openedx',
           repo: repo.name,
+          path: 'src/plugin-slots',
           ref,
         });
 
-        if (slotsDir?.entries) {
+        if (entries) {
           mfe.hasPluginSlotsDir = true;
           console.log(
-            `    ✓ Found ${slotsDir.path} directory (${slotsDir.entries.length} items)`
+            `    ✓ Found plugin-slots directory (${entries.length} items)`
           );
 
-          for (const item of slotsDir.entries) {
+          for (const item of entries) {
             if (item.type === 'dir') {
               const slotData = await parsePluginSlot(
                 repo.name,
@@ -398,7 +399,7 @@ async function parsePluginSlot(
   }
 }
 
-function formatName(repoName: string): string {
+export function formatName(repoName: string): string {
   return repoName
     .replace(/^frontend-(app|component)-/, '')
     .replace(/-/g, ' ')

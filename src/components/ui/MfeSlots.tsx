@@ -10,6 +10,9 @@ interface Props {
   componentGroups: SlotGroup[];
   missingPluginSlotsDir: boolean;
   backHref: string;
+  heading?: string;
+  slotsDirPath?: string;
+  backLabel?: string;
 }
 
 function SlotGrid({ slots }: { slots: SlotSummary[] }) {
@@ -24,22 +27,30 @@ function SlotGrid({ slots }: { slots: SlotSummary[] }) {
   );
 }
 
-export default function MfeSlots({ slots, componentGroups, missingPluginSlotsDir, backHref }: Props) {
+export default function MfeSlots({
+  slots,
+  componentGroups,
+  missingPluginSlotsDir,
+  backHref,
+  heading = 'Plugin Slots',
+  slotsDirPath = 'src/plugin-slots',
+  backLabel = 'Back to MFEs',
+}: Props) {
   return (
     <ParagonProvider>
       <section className="mb-4">
-        <h2 className="mb-3">Plugin Slots ({slots.length})</h2>
+        <h2 className="mb-3">{heading} ({slots.length})</h2>
 
         {missingPluginSlotsDir && (
           <Alert variant="danger" icon={ErrorIcon}>
-            This release branch does not include a <code>src/plugin-slots</code> directory for this MFE.
+            This release branch does not include a <code>{slotsDirPath}</code> directory for this MFE.
           </Alert>
         )}
 
         {slots.length === 0 && !missingPluginSlotsDir ? (
           <Alert variant="info" icon={Info}>
-            No plugin slots found in this MFE. The <code>src/plugin-slots</code> directory is present but has no slot
-            entries this collector can parse.
+            No slots found in this app. The <code>{slotsDirPath}</code> directory is present but has no slot entries
+            this collector can parse.
           </Alert>
         ) : (
           <SlotGrid slots={slots} />
@@ -56,7 +67,7 @@ export default function MfeSlots({ slots, componentGroups, missingPluginSlotsDir
         ))}
 
       <Button as="a" href={backHref} variant="tertiary" size="sm" iconBefore={ArrowBack}>
-        Back to MFEs
+        {backLabel}
       </Button>
     </ParagonProvider>
   );

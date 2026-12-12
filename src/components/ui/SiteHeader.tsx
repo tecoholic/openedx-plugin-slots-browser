@@ -1,11 +1,12 @@
 import { Container, Form, Icon, Nav, Navbar } from '@openedx/paragon';
-import { Extension, FilterAlt, Info, Notifications, Power } from '@openedx/paragon/icons';
+import { Extension, FilterAlt, Info, Layers, Notifications, Power } from '@openedx/paragon/icons';
 import ParagonProvider from './ParagonProvider';
 import SiteSearch from './SiteSearch';
 import type { SearchItem } from '../../lib/search-index';
 
 const NAV_ICONS = {
   mfes: Extension,
+  frontendSlots: Layers,
   filters: FilterAlt,
   events: Notifications,
   about: Info,

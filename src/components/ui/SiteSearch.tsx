@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon, SearchField } from '@openedx/paragon';
-import { Extension, FilterAlt, Notifications } from '@openedx/paragon/icons';
+import { Extension, FilterAlt, Layers, Notifications } from '@openedx/paragon/icons';
 import type { SearchItem } from '../../lib/search-index';
 
 const TYPE_ICONS = {
   slot: Extension,
+  'frontend-slot': Layers,
   filter: FilterAlt,
   event: Notifications,
 };
@@ -106,7 +107,7 @@ export default function SiteSearch({ items }: { items: SearchItem[] }) {
               aria-label="Search results"
             >
               {results.map((item) => (
-                <li key={`${item.type}-${item.id}`}>
+                <li key={`${item.type}-${item.category ?? ''}-${item.id}`}>
                   <a href={item.url} className="dropdown-item d-flex align-items-start py-2" style={{ gap: '0.5rem' }}>
                     <Icon src={TYPE_ICONS[item.type]} size="sm" className="text-primary mt-1 flex-shrink-0" />
                     <span className="d-block" style={{ minWidth: 0 }}>

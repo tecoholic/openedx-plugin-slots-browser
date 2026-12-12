@@ -4,7 +4,7 @@ import { getReleaseData } from '../lib/release-data';
 import { withBasePath } from '../lib/paths';
 import NotFoundContent from '../components/ui/NotFoundContent';
 
-const { release, pluginData, filtersData, eventsData } = getReleaseData('main');
+const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData('main');
 const basePath = release.basePath;
 ---
 
@@ -13,6 +13,7 @@ const basePath = release.basePath;
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
 >

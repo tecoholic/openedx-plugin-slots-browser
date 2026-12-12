@@ -42,7 +42,9 @@ export default function AboutContent() {
             <ol>
               <li>GitHub Actions runs a scheduled task to fetch frontend repositories.</li>
               <li>
-                Each repository is scanned for a <code>/src/plugin-slots</code> directory.
+                Each repository is scanned for a <code>/src/plugin-slots</code> directory (Frontend Plugin Framework)
+                and <code>/src/slots</code> (the newer <code>frontend-base</code> architecture, tracked separately under{' '}
+                <strong>Frontend Slots</strong>).
               </li>
               <li>Metadata is extracted from README files and TypeScript definitions.</li>
               <li>Data is stored in JSON and committed to this repository.</li>

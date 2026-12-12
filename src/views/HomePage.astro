@@ -8,15 +8,18 @@ interface Props {
 }
 
 const { releaseSlug } = Astro.props as Props;
-const { release, pluginData, filtersData, eventsData } = getReleaseData(releaseSlug);
+const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(releaseSlug);
 const basePath = release.basePath;
 
 const slotCount = pluginData.pluginSlots.length;
+const frontendSlotCount = frontendSlotsData.frontendSlots.length;
 const filterCount = filtersData.filters.length;
 const eventCount = eventsData.events.length;
 const lastUpdated = pluginData.lastUpdated;
 const documentedCount = pluginData.pluginSlots.filter((slot) => slot.readmePresent).length;
 const examplesCount = pluginData.pluginSlots.filter((slot) => slot.hasExamples).length;
+const frontendDocumentedCount = frontendSlotsData.frontendSlots.filter((slot) => slot.readmePresent).length;
+const frontendExamplesCount = frontendSlotsData.frontendSlots.filter((slot) => slot.hasExamples).length;
 const filterDomains = new Set(filtersData.filters.map((filter) => filter.category)).size;
 const eventNamespaces = new Set(eventsData.events.map((event) => event.namespace)).size;
 const releaseGrowthData = getReleaseGrowthData();
@@ -27,6 +30,7 @@ const releaseGrowthData = getReleaseGrowthData();
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   lastUpdated={lastUpdated}
@@ -36,6 +40,9 @@ const releaseGrowthData = getReleaseGrowthData();
     slotCount={slotCount}
     documentedCount={documentedCount}
     examplesCount={examplesCount}
+    frontendSlotCount={frontendSlotCount}
+    frontendDocumentedCount={frontendDocumentedCount}
+    frontendExamplesCount={frontendExamplesCount}
     filterCount={filterCount}
     filterDomains={filterDomains}
     eventCount={eventCount}
@@ -82,6 +89,7 @@ const releaseGrowthData = getReleaseGrowthData();
     const baseContentColor = token('--pgn-color-gray-700', '#454545');
     const baseGridColor = token('--pgn-color-light-400', '#e9e6e4');
     const slotColor = token('--pgn-color-primary-base', '#0a3055');
+    const frontendSlotColor = token('--pgn-color-success-base', '#178253');
     const filterColor = token('--pgn-color-brand-base', '#9d0054');
     const eventColor = token('--pgn-color-info-base', '#006daa');
 
@@ -93,6 +101,14 @@ const releaseGrowthData = getReleaseGrowthData();
           data: growthData.map((point) => point.slotCount),
           backgroundColor: slotColor,
           borderColor: slotColor,
+          borderWidth: 1,
+          borderRadius: 4,
+        },
+        {
+          label: 'Frontend Slots',
+          data: growthData.map((point) => point.frontendSlotCount),
+          backgroundColor: frontendSlotColor,
+          borderColor: frontendSlotColor,
           borderWidth: 1,
           borderRadius: 4,
         },

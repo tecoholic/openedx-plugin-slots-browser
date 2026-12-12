@@ -4,11 +4,15 @@ import { withBasePath } from '../lib/paths';
 
 export interface Props {
   pluginData: { pluginSlots: any[]; mfes: any[] };
+  frontendSlotsData?: { frontendSlots: any[]; apps: any[] };
   eventsData: { events: any[] };
   filtersData: { filters: any[] };
   basePath: string;
   currentMfeId?: string;
   currentSlotId?: string;
+  showFrontendSlots?: boolean;
+  currentFrontendAppId?: string;
+  currentFrontendSlotId?: string;
   currentEventId?: string;
   currentFilterId?: string;
   showEvents?: boolean;
@@ -17,11 +21,15 @@ export interface Props {
 
 const {
   pluginData,
+  frontendSlotsData = { frontendSlots: [], apps: [] },
   eventsData,
   filtersData,
   basePath,
   currentMfeId,
   currentSlotId,
+  showFrontendSlots = false,
+  currentFrontendAppId,
+  currentFrontendSlotId,
   currentEventId,
   currentFilterId,
   showEvents = false,
@@ -76,6 +84,23 @@ if (showFilters) {
         href: withBasePath(basePath, `/events/${event.id}`),
         active: event.id === currentEventId,
       })),
+    }));
+} else if (showFrontendSlots) {
+  heading = 'Frontend Base Apps';
+  groups = [...frontendSlotsData.apps]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((app) => ({
+      key: app.id,
+      label: app.name,
+      open: app.id === currentFrontendAppId,
+      links: frontendSlotsData.frontendSlots
+        .filter((slot) => slot.appId === app.id)
+        .map((slot) => ({
+          label: slot.id,
+          href: withBasePath(basePath, `/frontend-slots/${slot.appId}/${slot.id}`),
+          active: slot.appId === currentFrontendAppId && slot.id === currentFrontendSlotId,
+          warning: slot.readmePresent ? undefined : 'README missing',
+        })),
     }));
 } else {
   heading = 'Frontend Apps';

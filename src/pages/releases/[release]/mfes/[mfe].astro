@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { release, mfe } = Astro.params;
-const { release: releaseInfo, pluginData, filtersData, eventsData } = getReleaseData(release);
+const { release: releaseInfo, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(release);
 const mfeInfo = pluginData.mfes.find((m) => m.id === mfe);
 const slots = pluginData.pluginSlots.filter((s) => s.mfeId === mfe && (!s.type || s.type === 'mfe'));
 const headerSlots = pluginData.pluginSlots.filter((s) => s.mfeId === mfe && s.type === 'header');
@@ -37,6 +37,7 @@ if (!mfeInfo) {
 <MfeDetailPage
   release={releaseInfo}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   mfeInfo={mfeInfo}

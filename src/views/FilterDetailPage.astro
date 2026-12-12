@@ -10,12 +10,13 @@ import { withBasePath } from '../lib/paths';
 interface Props {
   release: { slug: string; basePath: string };
   pluginData: { pluginSlots: any[]; mfes: any[] };
+  frontendSlotsData?: { frontendSlots: any[]; apps: any[] };
   filtersData: { filters: any[]; lastUpdated: string };
   eventsData: { events: any[] };
   filter: any;
 }
 
-const { release, pluginData, filtersData, eventsData, filter } = Astro.props as Props;
+const { release, pluginData, frontendSlotsData, filtersData, eventsData, filter } = Astro.props as Props;
 const basePath = release.basePath;
 const lastUpdated = filtersData.lastUpdated;
 ---
@@ -25,6 +26,7 @@ const lastUpdated = filtersData.lastUpdated;
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   lastUpdated={lastUpdated}

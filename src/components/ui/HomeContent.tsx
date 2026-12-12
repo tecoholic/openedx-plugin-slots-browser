@@ -1,5 +1,5 @@
 import { Alert, Button, Card, Col, Hyperlink, Icon, Row } from '@openedx/paragon';
-import { ArrowForward, Extension, FilterAlt, Info, Notifications } from '@openedx/paragon/icons';
+import { ArrowForward, Extension, FilterAlt, Info, Layers, Notifications } from '@openedx/paragon/icons';
 import ParagonProvider from './ParagonProvider';
 import { withBasePath } from '../../lib/paths';
 
@@ -10,7 +10,7 @@ type Metric = {
   icon: React.ComponentType;
   href: string;
   cta: string;
-  variant: 'primary' | 'brand' | 'info';
+  variant: 'primary' | 'brand' | 'info' | 'success';
   details: { label: string; value: number }[];
   footnote?: string;
 };
@@ -20,6 +20,9 @@ interface Props {
   slotCount: number;
   documentedCount: number;
   examplesCount: number;
+  frontendSlotCount: number;
+  frontendDocumentedCount: number;
+  frontendExamplesCount: number;
   filterCount: number;
   filterDomains: number;
   eventCount: number;
@@ -96,6 +99,19 @@ export default function HomeContent(props: Props) {
         '* Includes all MFE plugin slots plus header/footer component slots. Component slots are counted once per MFE that uses them.',
     },
     {
+      title: 'Frontend Slots',
+      value: props.frontendSlotCount,
+      icon: Layers,
+      href: withBasePath(props.basePath, '/frontend-slots'),
+      cta: 'Browse Frontend Slots',
+      variant: 'success',
+      details: [
+        { label: 'With README', value: props.frontendDocumentedCount },
+        { label: 'With Examples', value: props.frontendExamplesCount },
+      ],
+      footnote: 'Slots from the frontend-base architecture (src/slots).',
+    },
+    {
       title: 'Backend Filters',
       value: props.filterCount,
       icon: FilterAlt,
@@ -129,7 +145,7 @@ export default function HomeContent(props: Props) {
 
       <Row>
         {metrics.map((metric) => (
-          <Col key={metric.title} lg={4} className="mb-4">
+          <Col key={metric.title} md={6} xl={3} className="mb-4">
             <MetricCard metric={metric} />
           </Col>
         ))}

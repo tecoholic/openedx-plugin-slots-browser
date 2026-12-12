@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { releaseSlug } = Astro.props as Props;
-const { release, pluginData, filtersData, eventsData } = getReleaseData(releaseSlug);
+const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(releaseSlug);
 const basePath = release.basePath;
 const mfes = pluginData.mfes.sort((a, b) => a.name.localeCompare(b.name));
 ---
@@ -21,6 +21,7 @@ const mfes = pluginData.mfes.sort((a, b) => a.name.localeCompare(b.name));
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   showSidebar

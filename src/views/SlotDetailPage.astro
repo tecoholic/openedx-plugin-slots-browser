@@ -10,14 +10,31 @@ import { withBasePath } from '../lib/paths';
 interface Props {
   release: { slug: string; basePath: string };
   pluginData: { pluginSlots: any[]; mfes: any[] };
+  frontendSlotsData?: { frontendSlots: any[]; apps: any[] };
   filtersData: { filters: any[] };
   eventsData: { events: any[] };
   slot: any;
   mfe: any;
+  mode?: 'plugin' | 'frontend';
 }
 
-const { release, pluginData, filtersData, eventsData, slot, mfe } = Astro.props as Props;
+const {
+  release,
+  pluginData,
+  frontendSlotsData,
+  filtersData,
+  eventsData,
+  slot,
+  mfe,
+  mode = 'plugin',
+} = Astro.props as Props;
 const basePath = release.basePath;
+const isFrontend = mode === 'frontend';
+const appId = isFrontend ? slot.appId : slot.mfeId;
+const appName = isFrontend ? slot.appName : slot.mfeName;
+const rootLabel = isFrontend ? 'Frontend Slots' : 'MFEs';
+const rootPath = isFrontend ? '/frontend-slots' : '/mfes';
+const appPath = isFrontend ? `/frontend-slots/${appId}` : `/mfes/${appId}`;
 
 const hasReadme = Boolean(slot.readmePresent && slot.readmeContent);
 let readmeHtml = '';
@@ -95,17 +112,21 @@ function decodeHtml(html: string): string {
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   showSidebar
-  currentMfeId={slot.mfeId}
-  currentSlotId={slot.id}
+  showFrontendSlots={isFrontend}
+  currentMfeId={isFrontend ? undefined : appId}
+  currentSlotId={isFrontend ? undefined : slot.id}
+  currentFrontendAppId={isFrontend ? appId : undefined}
+  currentFrontendSlotId={isFrontend ? slot.id : undefined}
 >
   <PageHeading
     title={hasReadme ? undefined : slot.id}
     breadcrumbs={[
-      { label: 'MFEs', href: withBasePath(basePath, '/mfes') },
-      { label: slot.mfeName, href: withBasePath(basePath, `/mfes/${slot.mfeId}`) },
+      { label: rootLabel, href: withBasePath(basePath, rootPath) },
+      { label: appName, href: withBasePath(basePath, appPath) },
       { label: slot.id },
     ]}
     action={{ href: slot.sourceUrl, label: 'View on GitHub' }}

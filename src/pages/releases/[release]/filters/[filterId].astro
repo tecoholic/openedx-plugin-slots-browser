@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const { release } = Astro.params;
 const { filter } = Astro.props;
-const { release: releaseInfo, pluginData, filtersData, eventsData } = getReleaseData(release);
+const { release: releaseInfo, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(release);
 
 if (!filter) {
   return Astro.redirect(withBasePath(releaseInfo.basePath, '/filters'));
@@ -26,6 +26,7 @@ if (!filter) {
 <FilterDetailPage
   release={releaseInfo}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   filter={filter}

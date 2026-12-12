@@ -1,4 +1,5 @@
 import mainPluginData from '../data/plugin-slots.json';
+import mainFrontendSlotsData from '../data/frontend-slots.json';
 import mainFiltersData from '../data/filters.json';
 import mainEventsData from '../data/events.json';
 
@@ -20,9 +21,18 @@ import sumacEventsData from '../../data/releases/sumac/events.json';
 
 import { getReleaseOption, releaseOptions, type ReleaseOption } from './release-config';
 
+export type FrontendSlotsData = typeof mainFrontendSlotsData;
+
+const emptyFrontendSlotsData: FrontendSlotsData = {
+  lastUpdated: '',
+  apps: [],
+  frontendSlots: [],
+};
+
 export type ReleaseData = {
   release: ReleaseOption;
   pluginData: typeof mainPluginData;
+  frontendSlotsData: FrontendSlotsData;
   filtersData: typeof mainFiltersData;
   eventsData: typeof mainEventsData;
 };
@@ -31,6 +41,7 @@ export type ReleaseGrowthData = {
   slug: ReleaseOption['slug'];
   label: string;
   slotCount: number;
+  frontendSlotCount: number;
   filterCount: number;
   eventCount: number;
 };
@@ -38,26 +49,31 @@ export type ReleaseGrowthData = {
 const dataByRelease = {
   main: {
     pluginData: mainPluginData,
+    frontendSlotsData: mainFrontendSlotsData,
     filtersData: mainFiltersData,
     eventsData: mainEventsData,
   },
   ulmo: {
     pluginData: ulmoPluginData,
+    frontendSlotsData: emptyFrontendSlotsData,
     filtersData: ulmoFiltersData,
     eventsData: ulmoEventsData,
   },
   verawood: {
     pluginData: verawoodPluginData,
+    frontendSlotsData: emptyFrontendSlotsData,
     filtersData: verawoodFiltersData,
     eventsData: verawoodEventsData,
   },
   teak: {
     pluginData: teakPluginData,
+    frontendSlotsData: emptyFrontendSlotsData,
     filtersData: teakFiltersData,
     eventsData: teakEventsData,
   },
   sumac: {
     pluginData: sumacPluginData,
+    frontendSlotsData: emptyFrontendSlotsData,
     filtersData: sumacFiltersData,
     eventsData: sumacEventsData,
   },
@@ -81,6 +97,7 @@ export const getReleaseGrowthData = (): ReleaseGrowthData[] =>
         slug: option.slug,
         label: option.label,
         slotCount: data.pluginData.pluginSlots.length,
+        frontendSlotCount: data.frontendSlotsData.frontendSlots.length,
         filterCount: data.filtersData.filters.length,
         eventCount: data.eventsData.events.length,
       };

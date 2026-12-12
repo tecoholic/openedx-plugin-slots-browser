@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 
 const { release, eventId } = Astro.params;
-const { release: releaseInfo, pluginData, filtersData, eventsData } = getReleaseData(release);
+const { release: releaseInfo, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(release);
 const event = eventsData.events.find((e) => e.id === eventId);
 
 if (!event) {
@@ -25,6 +25,7 @@ if (!event) {
 <EventDetailPage
   release={releaseInfo}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   event={event}

@@ -8,6 +8,7 @@ import { withBasePath } from '../lib/paths';
 interface Props {
   release: { slug: string; basePath: string };
   pluginData: { pluginSlots: any[]; mfes: any[] };
+  frontendSlotsData?: { frontendSlots: any[]; apps: any[] };
   filtersData: { filters: any[] };
   eventsData: { events: any[] };
   mfeInfo: any;
@@ -18,7 +19,8 @@ interface Props {
   };
 }
 
-const { release, pluginData, filtersData, eventsData, mfeInfo, slots, componentSlots } = Astro.props as Props;
+const { release, pluginData, frontendSlotsData, filtersData, eventsData, mfeInfo, slots, componentSlots } =
+  Astro.props as Props;
 const basePath = release.basePath;
 const missingPluginSlotsDir = mfeInfo?.hasPluginSlotsDir === false;
 
@@ -47,6 +49,7 @@ const componentGroups = [
   basePath={basePath}
   release={release.slug}
   pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
   filtersData={filtersData}
   eventsData={eventsData}
   showSidebar

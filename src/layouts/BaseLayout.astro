@@ -13,11 +13,15 @@ export interface Props {
   basePath: string;
   release: string;
   pluginData: { pluginSlots: any[]; mfes: any[]; lastUpdated?: string };
+  frontendSlotsData?: { frontendSlots: any[]; apps: any[]; lastUpdated?: string };
   filtersData: { filters: any[]; lastUpdated?: string };
   eventsData: { events: any[]; lastUpdated?: string };
   showSidebar?: boolean;
   currentMfeId?: string;
   currentSlotId?: string;
+  showFrontendSlots?: boolean;
+  currentFrontendAppId?: string;
+  currentFrontendSlotId?: string;
   currentEventId?: string;
   currentFilterId?: string;
   showEvents?: boolean;
@@ -30,11 +34,15 @@ const {
   basePath,
   release,
   pluginData,
+  frontendSlotsData = { frontendSlots: [], apps: [] },
   filtersData,
   eventsData,
   showSidebar = false,
   currentMfeId,
   currentSlotId,
+  showFrontendSlots = false,
+  currentFrontendAppId,
+  currentFrontendSlotId,
   currentEventId,
   currentFilterId,
   showEvents = false,
@@ -43,7 +51,11 @@ const {
 } = Astro.props as Props;
 
 const effectiveLastUpdated =
-  lastUpdated ?? pluginData.lastUpdated ?? filtersData.lastUpdated ?? eventsData.lastUpdated;
+  lastUpdated ??
+  pluginData.lastUpdated ??
+  frontendSlotsData.lastUpdated ??
+  filtersData.lastUpdated ??
+  eventsData.lastUpdated;
 
 const formattedLastUpdated = effectiveLastUpdated
   ? new Date(effectiveLastUpdated).toLocaleString(undefined, {
@@ -72,7 +84,8 @@ const isNavActive = (href: string) =>
   normalizedSuffix === href || (href !== '/' && normalizedSuffix.startsWith(`${href}/`));
 
 const navItems: NavItem[] = [
-  { key: 'mfes', href: '/mfes', label: 'MFE Slots' },
+  { key: 'mfes', href: '/mfes', label: 'Plugin Slots' },
+  { key: 'frontendSlots', href: '/frontend-slots', label: 'Frontend Slots' },
   { key: 'filters', href: '/filters', label: 'Filters' },
   { key: 'events', href: '/events', label: 'Events' },
   { key: 'about', href: '/about', label: 'About' },
@@ -83,7 +96,7 @@ const navItems: NavItem[] = [
   active: isNavActive(item.href),
 }));
 
-const searchItems = buildSearchIndex(basePath, pluginData, filtersData, eventsData);
+const searchItems = buildSearchIndex(basePath, pluginData, filtersData, eventsData, frontendSlotsData);
 ---
 
 <!DOCTYPE html>
@@ -112,11 +125,15 @@ const searchItems = buildSearchIndex(basePath, pluginData, filtersData, eventsDa
         <div class="catalog-sidebar-col d-none d-lg-block flex-shrink-0 mr-4">
           <Sidebar
             pluginData={pluginData}
+            frontendSlotsData={frontendSlotsData}
             filtersData={filtersData}
             eventsData={eventsData}
             basePath={basePath}
             currentMfeId={currentMfeId}
             currentSlotId={currentSlotId}
+            showFrontendSlots={showFrontendSlots}
+            currentFrontendAppId={currentFrontendAppId}
+            currentFrontendSlotId={currentFrontendSlotId}
             currentEventId={currentEventId}
             currentFilterId={currentFilterId}
             showEvents={showEvents}
@@ -132,7 +149,7 @@ const searchItems = buildSearchIndex(basePath, pluginData, filtersData, eventsDa
 
     <footer class="catalog-footer border-top bg-white">
       <div class="container-mw-xl container-fluid py-3 text-center small text-gray-700">
-        <p class="mb-0">Auto-updating catalog of Open edX MFE plugin slots, backend events and filters.</p>
+        <p class="mb-0">Auto-updating catalog of Open edX plugin slots, frontend slots, backend events and filters.</p>
         {formattedLastUpdated && (
           <p class="mb-0 mt-1">
             Last updated: <time>{formattedLastUpdated}</time>

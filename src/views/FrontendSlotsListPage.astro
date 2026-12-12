@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeading from '../components/ui/PageHeading';
+import MfeGrid from '../components/ui/MfeGrid';
+import { Layers, Widgets } from '@openedx/paragon/icons';
+import { getReleaseData } from '../lib/release-data';
+import { withBasePath } from '../lib/paths';
+
+interface Props {
+  releaseSlug?: string;
+}
+
+const { releaseSlug } = Astro.props as Props;
+const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(releaseSlug);
+const basePath = release.basePath;
+const apps = [...frontendSlotsData.apps].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout
+  title="Frontend Slots"
+  basePath={basePath}
+  release={release.slug}
+  pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
+  filtersData={filtersData}
+  eventsData={eventsData}
+  lastUpdated={frontendSlotsData.lastUpdated || pluginData.lastUpdated}
+  showSidebar
+  showFrontendSlots
+>
+  <PageHeading
+    title="Frontend Slots"
+    stats={[
+      { label: `${frontendSlotsData.frontendSlots.length} Slots`, icon: Layers, variant: 'primary' },
+      { label: `${apps.length} Apps`, icon: Widgets, variant: 'info' },
+    ]}
+    description="All Open edX micro-frontends using the frontend-base architecture (src/slots)."
+  />
+
+  <MfeGrid
+    mfes={apps.map((app: any) => ({
+      id: app.id,
+      name: app.name,
+      href: withBasePath(basePath, `/frontend-slots/${app.id}`),
+      description: app.description,
+      repository: app.repository,
+      pluginSlotsCount: app.slotsCount || 0,
+      topics: app.topics,
+    }))}
+    slotLabel="frontend slots"
+    emptyMessage="This release predates frontend-base Frontend Slots. Select Main to browse current frontend-base slots."
+  />
+</BaseLayout>

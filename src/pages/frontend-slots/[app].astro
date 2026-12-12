@@ -1,0 +1,31 @@
+---
+import FrontendAppDetailPage from '../../views/FrontendAppDetailPage.astro';
+import { getReleaseData } from '../../lib/release-data';
+import { withBasePath } from '../../lib/paths';
+
+export function getStaticPaths() {
+  const { frontendSlotsData } = getReleaseData('main');
+  return frontendSlotsData.apps.map((app) => ({
+    params: { app: app.id },
+  }));
+}
+
+const { app } = Astro.params;
+const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData('main');
+const appInfo = frontendSlotsData.apps.find((a) => a.id === app);
+const slots = frontendSlotsData.frontendSlots.filter((s) => s.appId === app);
+
+if (!appInfo) {
+  return Astro.redirect(withBasePath(release.basePath, '/frontend-slots'));
+}
+---
+
+<FrontendAppDetailPage
+  release={release}
+  pluginData={pluginData}
+  frontendSlotsData={frontendSlotsData}
+  filtersData={filtersData}
+  eventsData={eventsData}
+  appInfo={appInfo}
+  slots={slots}
+/>
