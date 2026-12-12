@@ -17,10 +17,12 @@ interface Props {
 
 const { release, pluginData, frontendSlotsData, filtersData, eventsData, appInfo, slots } = Astro.props as Props;
 const basePath = release.basePath;
+const isBaseSlots = appInfo.id === 'frontend-base';
 
 const toSummary = (slot: any): SlotSummary => ({
   id: slot.id,
   title: slot.id,
+  slotId: slot.slotId,
   href: withBasePath(basePath, `/frontend-slots/${slot.appId}/${slot.id}`),
   sourceUrl: slot.sourceUrl,
   description: slot.description,
@@ -58,8 +60,8 @@ const toSummary = (slot: any): SlotSummary => ({
     componentGroups={[]}
     missingPluginSlotsDir={false}
     backHref={withBasePath(basePath, '/frontend-slots')}
-    heading="Frontend Slots"
-    slotsDirPath="src/slots"
+    heading={isBaseSlots ? 'Base Slots' : 'Frontend Slots'}
+    slotsDirPath={isBaseSlots ? 'shell' : 'src/slots'}
     backLabel="Back to Frontend Slots"
   />
 </BaseLayout>

@@ -88,7 +88,7 @@ if (showFilters) {
 } else if (showFrontendSlots) {
   heading = 'Frontend Base Apps';
   groups = [...frontendSlotsData.apps]
-    .sort((a, b) => a.name.localeCompare(b.name))
+    .sort((a, b) => (a.id === 'frontend-base' ? -1 : b.id === 'frontend-base' ? 1 : a.name.localeCompare(b.name)))
     .map((app) => ({
       key: app.id,
       label: app.name,

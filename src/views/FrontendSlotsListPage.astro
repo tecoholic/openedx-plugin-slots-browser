@@ -13,7 +13,9 @@ interface Props {
 const { releaseSlug } = Astro.props as Props;
 const { release, pluginData, frontendSlotsData, filtersData, eventsData } = getReleaseData(releaseSlug);
 const basePath = release.basePath;
-const apps = [...frontendSlotsData.apps].sort((a, b) => a.name.localeCompare(b.name));
+const apps = [...frontendSlotsData.apps].sort((a, b) =>
+  a.id === 'frontend-base' ? -1 : b.id === 'frontend-base' ? 1 : a.name.localeCompare(b.name)
+);
 ---
 
 <BaseLayout
@@ -34,7 +36,7 @@ const apps = [...frontendSlotsData.apps].sort((a, b) => a.name.localeCompare(b.n
       { label: `${frontendSlotsData.frontendSlots.length} Slots`, icon: Layers, variant: 'primary' },
       { label: `${apps.length} Apps`, icon: Widgets, variant: 'info' },
     ]}
-    description="All Open edX micro-frontends using the frontend-base architecture (src/slots)."
+    description="Native slots from frontend-base (Base slots) and Open edX micro-frontends using the frontend-base architecture (src/slots)."
   />
 
   <MfeGrid

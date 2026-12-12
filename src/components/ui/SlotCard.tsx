@@ -4,6 +4,7 @@ import { Close, Code, Launch, Warning } from '@openedx/paragon/icons';
 export type SlotSummary = {
   id: string;
   title: string;
+  slotId?: string;
   href: string;
   sourceUrl: string;
   description?: string;
@@ -24,6 +25,7 @@ export default function SlotCard({ slot }: { slot: SlotSummary }) {
             {slot.title}
           </a>
         </h3>
+        {slot.slotId && <code className="d-block x-small text-break mb-2">{slot.slotId}</code>}
         <div className="d-flex flex-wrap mb-2" style={{ gap: '0.25rem' }}>
           {!slot.readmePresent && (
             <Badge variant="danger" className="d-inline-flex align-items-center">

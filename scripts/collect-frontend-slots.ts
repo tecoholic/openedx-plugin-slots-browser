@@ -2,6 +2,7 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { dirname, resolve } from 'path';
 import { pathToFileURL } from 'url';
 import { octokit, getTextFile, listDir } from './lib/github.js';
+import { collectFrontendBaseSlots } from './lib/frontend-base-slots.js';
 import { extractDescription, formatName } from './collect-plugins.js';
 
 export interface FrontendSlotApp {
@@ -63,6 +64,12 @@ export async function collectFrontendSlots(opts?: {
   const frontendSlots: FrontendSlot[] = [];
 
   try {
+    console.log('[FETCH] Collecting native slots from openedx/frontend-base...');
+    const baseResult = await collectFrontendBaseSlots();
+    console.log(`  ✓ Extracted ${baseResult.slots.length} Base slots from frontend-base`);
+    apps.push(baseResult.app);
+    frontendSlots.push(...baseResult.slots);
+
     console.log('[FETCH] Fetching repositories from openedx organization...');
 
     let page = 1;
