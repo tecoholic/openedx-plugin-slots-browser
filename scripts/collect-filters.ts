@@ -65,6 +65,9 @@ export async function collectFilters(opts?: {
     const effectiveRef = ref ?? await getDefaultBranch();
 
     const filterFiles = await findFilterFiles(effectiveRef);
+    if (filterFiles.length === 0) {
+      throw new Error('No filters.py files found in openedx-filters');
+    }
 
     for (const filePath of filterFiles) {
       console.log(`  ↳ Processing ${filePath}...`);
@@ -74,6 +77,10 @@ export async function collectFilters(opts?: {
         filters.push(filter);
         categoriesSet.add(filter.category);
       }
+    }
+
+    if (filters.length === 0) {
+      throw new Error('No filters were collected from openedx-filters');
     }
 
     const output: FiltersData = {
@@ -112,33 +119,48 @@ async function getDefaultBranch(): Promise<string> {
 async function findFilterFiles(ref: string): Promise<string[]> {
   const filterFiles: string[] = [];
 
-  const filterDirs = [
-    'openedx_filters/learning',
-    'openedx_filters/content_authoring',
-  ];
+  let rootContents = await listDir({
+    owner: 'openedx',
+    repo: 'openedx-filters',
+    path: 'src/openedx_filters',
+    ref,
+  });
 
-  for (const dir of filterDirs) {
-    try {
-      const entries = await listDir({
-        owner: 'openedx',
-        repo: 'openedx-filters',
-        path: dir,
-        ref,
-      });
+  if (!rootContents) {
+    rootContents = await listDir({
+      owner: 'openedx',
+      repo: 'openedx-filters',
+      path: 'openedx_filters',
+      ref,
+    });
+  }
 
-      if (entries) {
-        for (const item of entries) {
-          if (item.type === 'file' && item.name === 'filters.py') {
-            filterFiles.push(item.path);
-          }
+  if (!rootContents) {
+    throw new Error('openedx_filters directory not found in src/openedx_filters or openedx_filters');
+  }
+
+  const domainDirs = rootContents.filter(
+    (item) => item.type === 'dir' && !item.name.startsWith('__') && item.name !== 'tests'
+  );
+
+  for (const dir of domainDirs) {
+    const entries = await listDir({
+      owner: 'openedx',
+      repo: 'openedx-filters',
+      path: dir.path,
+      ref,
+    });
+
+    if (entries) {
+      for (const item of entries) {
+        if (item.type === 'file' && item.name === 'filters.py') {
+          filterFiles.push(item.path);
         }
       }
-    } catch (err) {
-      // Directory doesn't exist, skip
     }
   }
 
-  return filterFiles;
+  return filterFiles.sort();
 }
 
 async function parseFilterFile(filePath: string, ref: string): Promise<Filter[]> {
@@ -163,7 +185,7 @@ async function parseFilterFile(filePath: string, ref: string): Promise<Filter[]>
   return filters;
 }
 
-function extractFilterClasses(content: string, filePath: string, ref: string): Filter[] {
+export function extractFilterClasses(content: string, filePath: string, ref: string): Filter[] {
   const filters: Filter[] = [];
   const lines = content.split('\n');
 
@@ -221,7 +243,7 @@ function extractFilterClasses(content: string, filePath: string, ref: string): F
       docstring = docstring.trim();
 
       let purpose = docstring;
-      const purposeMatch = docstring.match(/Purpose:\s*([\s\S]*?)(?:Filter Type:|Trigger:|$)/);
+      const purposeMatch = docstring.match(/Purpose:\s*([\s\S]*?)(?:Usage:|Filter Type:|Trigger:|Additional Information:|$)/);
       if (purposeMatch) {
         purpose = purposeMatch[1].trim();
       }
@@ -287,7 +309,7 @@ function extractFilterClasses(content: string, filePath: string, ref: string): F
         const returnsMatch = runFilterDocstring.match(/Returns:\s*([\s\S]*?)$/);
         if (returnsMatch) {
           const returnsText = returnsMatch[1];
-          const returnLineRegex = /^\s*-\s*(\w+(?:\[.*?\])?|\w+\|[\w\s|[\]]+):\s*(.*?)$/gm;
+          const returnLineRegex = /^[ \t]*(?:-[ \t]*)?([A-Za-z_][\w., \t[\]|]*?):[ \t]*(\S.*)$/gm;
           let returnMatch;
           while ((returnMatch = returnLineRegex.exec(returnsText)) !== null) {
             filterReturns.push({

@@ -17,7 +17,7 @@
     "collect:releases:dev": "node --import tsx scripts/collect-releases.ts --dev",
     "collect:all": "npm run collect:plugins && npm run collect:filters && npm run collect:events && npm run collect:releases && npm run sync:data",
     "test:collect": "node --import tsx scripts/collect-plugins.ts --test",
-    "test": "node --import tsx --test scripts/collect-plugins.test.ts",
+    "test": "node --import tsx --test scripts/*.test.ts",
     "sync:data": "cp data/plugin-slots.json src/data/plugin-slots.json && cp data/filters.json src/data/filters.json && cp data/events.json src/data/events.json && (cp data/releases.json src/data/releases.json 2>/dev/null || true) && (cp -r data/releases src/data 2>/dev/null || true) && (rm -rf src/data/releases/releases 2>/dev/null || true)"
   },
   "dependencies": {

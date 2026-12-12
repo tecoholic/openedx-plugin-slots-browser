@@ -31,6 +31,29 @@ export interface ComponentsCache {
 }
 
 /**
+ * Locate the plugin slots directory in a repository, checking legacy `src/plugin-slots`
+ * before falling back to `src/slots` (used by frontend-base MFEs).
+ */
+export async function findPluginSlotsDir(opts: {
+  owner: string;
+  repo: string;
+  ref?: GitRef;
+}): Promise<{ path: string; entries: Awaited<ReturnType<typeof listDir>> } | null> {
+  for (const path of ['src/plugin-slots', 'src/slots']) {
+    const entries = await listDir({
+      owner: opts.owner,
+      repo: opts.repo,
+      path,
+      ref: opts.ref,
+    });
+    if (entries) {
+      return { path, entries };
+    }
+  }
+  return null;
+}
+
+/**
  * Collect plugin slots from a specific component (header/footer) at a given ref
  */
 export async function collectComponent(opts: {
@@ -45,22 +68,22 @@ export async function collectComponent(opts: {
       `    ↳ Collecting plugin slots from ${opts.componentName} at ref ${opts.ref}...`
     );
 
-    const entries = await listDir({
+    const slotsDir = await findPluginSlotsDir({
       owner: opts.owner,
       repo: opts.componentId,
-      path: 'src/plugin-slots',
       ref: opts.ref,
     });
 
-    if (!entries) {
+    if (!slotsDir || !slotsDir.entries) {
       console.log(
         `      ✗ No plugin-slots directory found in ${opts.componentName}`
       );
       return null;
     }
 
+    const entries = slotsDir.entries;
     console.log(
-      `      ✓ Found plugin-slots directory (${entries.length} items)`
+      `      ✓ Found ${slotsDir.path} directory (${entries.length} items)`
     );
 
     const pluginSlots: ComponentPluginSlot[] = [];

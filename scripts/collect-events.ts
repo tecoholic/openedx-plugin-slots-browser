@@ -51,15 +51,24 @@ export async function collectEvents(opts?: {
   try {
     console.log('[FETCH] Fetching openedx-events repository structure...');
 
-    const rootContents = await listDir({
+    let rootContents = await listDir({
       owner: 'openedx',
       repo: 'openedx-events',
-      path: 'openedx_events',
+      path: 'src/openedx_events',
       ref,
     });
 
     if (!rootContents) {
-      throw new Error('openedx_events directory not found or is not a directory');
+      rootContents = await listDir({
+        owner: 'openedx',
+        repo: 'openedx-events',
+        path: 'openedx_events',
+        ref,
+      });
+    }
+
+    if (!rootContents) {
+      throw new Error('openedx_events directory not found in src/openedx_events or openedx_events');
     }
 
     console.log(`  ✓ Found openedx_events directory (${rootContents.length} items)`);
@@ -117,6 +126,10 @@ export async function collectEvents(opts?: {
       } catch (err) {
         console.log(`  !! signals.py not found in ${domain.name}: ${err instanceof Error ? err.message : 'Unknown error'}`);
       }
+    }
+
+    if (events.length === 0) {
+      throw new Error('No events were collected from openedx-events');
     }
 
     const output: EventsData = {
