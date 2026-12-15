@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-14T17:01:22.797Z",
+  "lastUpdated": "2026-12-15T21:22:43.861Z",
   "repository": "https://github.com/openedx/openedx-events",
   "events": [
     {
@@ -10,7 +10,7 @@
       "description": "Emitted when a tracking log event is emitted.",
       "filePath": "src/openedx_events/analytics/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/analytics/signals.py",
-      "lastUpdated": "2026-12-14T17:01:20.981Z",
+      "lastUpdated": "2026-12-15T21:22:42.050Z",
       "dataClasses": [
         {
           "name": "TrackingLogData",
@@ -49,7 +49,7 @@
       "description": "Emitted when a role assignment is created in Open edX.",
       "filePath": "src/openedx_events/authz/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/authz/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.272Z",
+      "lastUpdated": "2026-12-15T21:22:42.361Z",
       "dataClasses": [
         {
           "name": "RoleAssignmentData",
@@ -68,17 +68,22 @@
             {
               "name": "role",
               "type": "str",
-              "description": "The role that is assigned (e.g., 'course_admin')."
+              "description": "The role that is assigned (e.g., 'role^course_admin')."
             },
             {
               "name": "scope",
               "type": "str",
-              "description": "The scope in which the role is assigned (e.g., 'course-v1:edX+DemoX+Demo_Course')."
+              "description": "The scope in which the role is assigned (e.g., 'course-v1^course-v1:edX+DemoX+Demo_Course')."
             },
             {
               "name": "actor_id",
               "type": "int",
               "description": "The database ID of the actor performing the operation, if available."
+            },
+            {
+              "name": "role_change_id",
+              "type": "str",
+              "description": "The ``change_id`` of the role definition change that caused this assignment change (e.g., the removal of a custom role), if any. Direct assignments and removals leave it as ``None``."
             }
           ],
           "dataKey": "role_assignment"
@@ -93,7 +98,7 @@
       "description": "Emitted when a role assignment is deleted in Open edX.",
       "filePath": "src/openedx_events/authz/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/authz/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.272Z",
+      "lastUpdated": "2026-12-15T21:22:42.361Z",
       "dataClasses": [
         {
           "name": "RoleAssignmentData",
@@ -112,12 +117,71 @@
             {
               "name": "role",
               "type": "str",
-              "description": "The role that is assigned (e.g., 'course_admin')."
+              "description": "The role that is assigned (e.g., 'role^course_admin')."
             },
             {
               "name": "scope",
               "type": "str",
-              "description": "The scope in which the role is assigned (e.g., 'course-v1:edX+DemoX+Demo_Course')."
+              "description": "The scope in which the role is assigned (e.g., 'course-v1^course-v1:edX+DemoX+Demo_Course')."
+            },
+            {
+              "name": "actor_id",
+              "type": "int",
+              "description": "The database ID of the actor performing the operation, if available."
+            },
+            {
+              "name": "role_change_id",
+              "type": "str",
+              "description": "The ``change_id`` of the role definition change that caused this assignment change (e.g., the removal of a custom role), if any. Direct assignments and removals leave it as ``None``."
+            }
+          ],
+          "dataKey": "role_assignment"
+        }
+      ]
+    },
+    {
+      "id": "authz.ROLE_DEFINITION_CREATED",
+      "eventName": "ROLE_DEFINITION_CREATED",
+      "namespace": "authz",
+      "eventType": "org.openedx.authz.role_definition.created",
+      "description": "Emitted when a custom role is created in Open edX.",
+      "filePath": "src/openedx_events/authz/signals.py",
+      "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/authz/signals.py",
+      "lastUpdated": "2026-12-15T21:22:42.361Z",
+      "dataClasses": [
+        {
+          "name": "RoleDefinitionData",
+          "description": "Data related to a custom role definition that was created or removed.",
+          "attributes": [
+            {
+              "name": "change_id",
+              "type": "str",
+              "description": "A UUID that identifies this change. Assignment changes caused by it carry the same value in ``RoleAssignmentData.role_change_id``."
+            },
+            {
+              "name": "role",
+              "type": "str",
+              "description": "The namespaced key of the role (e.g., 'role^custom_course_designer')."
+            },
+            {
+              "name": "display_name",
+              "type": "str",
+              "description": "The name shown to administrators (e.g., 'Course Designer')."
+            },
+            {
+              "name": "description",
+              "type": "str",
+              "description": "The description of the role, which may be empty."
+            },
+            {
+              "name": "scope_types",
+              "type": "List[str]",
+              "description": "The resource types the role applies to (e.g., ['course-v1'])."
+            },
+            {
+              "name": "permissions",
+              "type": "List[str]",
+              "description": "The sorted IDs of every permission the role grants (e.g., ['courses.view_course'])."
             },
             {
               "name": "actor_id",
@@ -125,7 +189,110 @@
               "description": "The database ID of the actor performing the operation, if available."
             }
           ],
-          "dataKey": "role_assignment"
+          "dataKey": "role_definition"
+        }
+      ]
+    },
+    {
+      "id": "authz.ROLE_DEFINITION_UPDATED",
+      "eventName": "ROLE_DEFINITION_UPDATED",
+      "namespace": "authz",
+      "eventType": "org.openedx.authz.role_definition.updated",
+      "description": "Emitted when a custom role's description or permissions change in Open edX.",
+      "filePath": "src/openedx_events/authz/signals.py",
+      "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/authz/signals.py",
+      "lastUpdated": "2026-12-15T21:22:42.361Z",
+      "dataClasses": [
+        {
+          "name": "RoleDefinitionChangeData",
+          "description": "Data related to a change to the description or permissions of a custom role.",
+          "attributes": [
+            {
+              "name": "change_id",
+              "type": "str",
+              "description": "A UUID that identifies this change."
+            },
+            {
+              "name": "role",
+              "type": "str",
+              "description": "The namespaced key of the role (e.g., 'role^custom_course_designer')."
+            },
+            {
+              "name": "description",
+              "type": "RoleDescriptionChangeData",
+              "description": "The old and new description, or ``None`` if the description did not change."
+            },
+            {
+              "name": "permissions_added",
+              "type": "List[str]",
+              "description": "The sorted IDs of the permissions the role now grants."
+            },
+            {
+              "name": "permissions_removed",
+              "type": "List[str]",
+              "description": "The sorted IDs of the permissions the role no longer grants."
+            },
+            {
+              "name": "actor_id",
+              "type": "int",
+              "description": "The database ID of the actor performing the operation, if available."
+            }
+          ],
+          "dataKey": "role_definition"
+        }
+      ]
+    },
+    {
+      "id": "authz.ROLE_DEFINITION_DELETED",
+      "eventName": "ROLE_DEFINITION_DELETED",
+      "namespace": "authz",
+      "eventType": "org.openedx.authz.role_definition.deleted",
+      "description": "Emitted when a custom role is removed in Open edX.",
+      "filePath": "src/openedx_events/authz/signals.py",
+      "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/authz/signals.py",
+      "lastUpdated": "2026-12-15T21:22:42.361Z",
+      "dataClasses": [
+        {
+          "name": "RoleDefinitionData",
+          "description": "Data related to a custom role definition that was created or removed.",
+          "attributes": [
+            {
+              "name": "change_id",
+              "type": "str",
+              "description": "A UUID that identifies this change. Assignment changes caused by it carry the same value in ``RoleAssignmentData.role_change_id``."
+            },
+            {
+              "name": "role",
+              "type": "str",
+              "description": "The namespaced key of the role (e.g., 'role^custom_course_designer')."
+            },
+            {
+              "name": "display_name",
+              "type": "str",
+              "description": "The name shown to administrators (e.g., 'Course Designer')."
+            },
+            {
+              "name": "description",
+              "type": "str",
+              "description": "The description of the role, which may be empty."
+            },
+            {
+              "name": "scope_types",
+              "type": "List[str]",
+              "description": "The resource types the role applies to (e.g., ['course-v1'])."
+            },
+            {
+              "name": "permissions",
+              "type": "List[str]",
+              "description": "The sorted IDs of every permission the role grants (e.g., ['courses.view_course'])."
+            },
+            {
+              "name": "actor_id",
+              "type": "int",
+              "description": "The database ID of the actor performing the operation, if available."
+            }
+          ],
+          "dataKey": "role_definition"
         }
       ]
     },
@@ -137,7 +304,7 @@
       "description": "Fired when a course changes in Studio in a way that is relevant for catalog consumers.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "CourseCatalogData",
@@ -181,7 +348,7 @@
       "description": "Fired when an XBlock is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "XBlockData",
@@ -215,7 +382,7 @@
       "description": "Fired when an XBlock is updated.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "XBlockData",
@@ -249,7 +416,7 @@
       "description": "Fired when an XBlock is published. If a parent block with changes in one or more child blocks is published, only a single XBLOCK_PUBLISHED event is fired with parent block details. For example: If a section is published with changes in multiple units, only a single event is fired with section details like : `XBlockData(usage_key=\"section-usage-key\", block_type=\"chapter\")`",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "XBlockData",
@@ -283,7 +450,7 @@
       "description": "Fired when an XBlock is deleted.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "XBlockData",
@@ -317,7 +484,7 @@
       "description": "Fired when an XBlock is duplicated in Studio.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.672Z",
       "dataClasses": [
         {
           "name": "DuplicatedXBlockData",
@@ -341,7 +508,7 @@
       "description": "Fired when a course certificate configuration changes in Studio. https://github.com/openedx/openedx-events/issues/445 for more information about the future of this event.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "CertificateConfigData",
@@ -385,7 +552,7 @@
       "description": "Fired when a course certificate configuration deletes in Studio. https://github.com/openedx/openedx-events/issues/445 for more information about the future of this event.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "CertificateConfigData",
@@ -429,7 +596,7 @@
       "description": "Emitted when a course is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "CourseData",
@@ -453,7 +620,7 @@
       "description": "Emitted when a content library is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "ContentLibraryData",
@@ -482,7 +649,7 @@
       "description": "Emitted when a content library is updated, such as its name is changed. This is NOT sent when the only changes are to items within the library, even though that affects the \"last updated\" and potentially \"last published\" or \"has unpublished changes\" aspects of the library overall. To detect those, subscribe to the detailed LIBRARY_* events.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "ContentLibraryData",
@@ -511,7 +678,7 @@
       "description": "Emitted when a content library is deleted.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "ContentLibraryData",
@@ -540,7 +707,7 @@
       "description": "Emitted when a library XBlock is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.542Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryBlockData",
@@ -569,7 +736,7 @@
       "description": "Emitted when a library XBlock (draft) is updated.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryBlockData",
@@ -598,7 +765,7 @@
       "description": "Emitted when a library XBlock (draft) is deleted.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryBlockData",
@@ -627,7 +794,7 @@
       "description": "Emitted when a library XBlock is published. Also when a library block draft is deleted and then the deletion is published.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryBlockData",
@@ -656,7 +823,7 @@
       "description": "Emitted when an object's associations are changed, e.g tags, collections",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "ContentObjectChangedData",
@@ -680,7 +847,7 @@
       "description": "Emitted when an object's tags are changed.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "ContentObjectData",
@@ -704,7 +871,7 @@
       "description": "Emitted when a content library collection is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryCollectionData",
@@ -733,7 +900,7 @@
       "description": "Emitted when when a content library collection is updated.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryCollectionData",
@@ -762,7 +929,7 @@
       "description": "Emitted when an when a content library collection is deleted.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryCollectionData",
@@ -791,7 +958,7 @@
       "description": "Emitted when a content library container is created.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryContainerData",
@@ -820,7 +987,7 @@
       "description": "Emitted when when a content library container is updated.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryContainerData",
@@ -849,7 +1016,7 @@
       "description": "Emitted when an when a content library container is deleted.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryContainerData",
@@ -878,7 +1045,7 @@
       "description": "Emitted when a library container is published. Also when a library container draft is deleted and then the deletion is published.",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "LibraryContainerData",
@@ -907,7 +1074,7 @@
       "description": "Fired after a course is imported",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "CourseData",
@@ -931,7 +1098,7 @@
       "description": "Fired after a course is re-run",
       "filePath": "src/openedx_events/content_authoring/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/content_authoring/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.543Z",
+      "lastUpdated": "2026-12-15T21:22:42.673Z",
       "dataClasses": [
         {
           "name": "CourseData",
@@ -955,7 +1122,7 @@
       "description": "emitted when an enterprise subsidy is utilized. https://github.com/openedx/openedx-events/issues/445 for more information about the future of this event.",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.SUBSIDY_REDEMPTION_REVERSED",
@@ -965,7 +1132,7 @@
       "description": "emitted when an enterprise subsidy is reversed. https://github.com/openedx/openedx-events/issues/445 for more information about the future of this event.",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.LEDGER_TRANSACTION_CREATED",
@@ -975,7 +1142,7 @@
       "description": "emitted when an enterprise ledger transaction is created. See: https://github.com/openedx/openedx-ledger/tree/main/docs/decisions",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.LEDGER_TRANSACTION_COMMITTED",
@@ -985,7 +1152,7 @@
       "description": "emitted when an enterprise ledger transaction is committed. See: https://github.com/openedx/openedx-ledger/tree/main/docs/decisions",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.LEDGER_TRANSACTION_FAILED",
@@ -995,7 +1162,7 @@
       "description": "emitted when an enterprise ledger transaction fails. See: https://github.com/openedx/openedx-ledger/tree/main/docs/decisions",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.LEDGER_TRANSACTION_REVERSED",
@@ -1005,7 +1172,7 @@
       "description": "emitted when an enterprise ledger transaction is reversed. See: https://github.com/openedx/openedx-ledger/tree/main/docs/decisions",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.LEARNER_CREDIT_COURSE_ENROLLMENT_REVOKED",
@@ -1015,7 +1182,7 @@
       "description": "emitted when a LearnerCreditEnterpriseCourseEnrollment is revoked. This most often happens when an enterprise learner unenrolls from a course which was LC-subsidized.",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "enterprise.ENTERPRISE_GROUP_DELETED",
@@ -1025,7 +1192,7 @@
       "description": "emitted when an EnterpriseGroup is deleted.",
       "filePath": "src/openedx_events/enterprise/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/enterprise/signals.py",
-      "lastUpdated": "2026-12-14T17:01:21.858Z"
+      "lastUpdated": "2026-12-15T21:22:42.970Z"
     },
     {
       "id": "learning.STUDENT_REGISTRATION_COMPLETED",
@@ -1035,7 +1202,7 @@
       "description": "Emitted when a user completes registration in Open edX.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.580Z",
       "dataClasses": [
         {
           "name": "UserData",
@@ -1059,7 +1226,7 @@
       "description": "Emitted when a user logs in to Open edX.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "UserData",
@@ -1083,7 +1250,7 @@
       "description": "Emitted when the user enrolls in a course.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseEnrollmentData",
@@ -1132,7 +1299,7 @@
       "description": "Emitted when the enrollment for a user in a course changes.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseEnrollmentData",
@@ -1181,7 +1348,7 @@
       "description": "Emitted when the user unenrolls from a course.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseEnrollmentData",
@@ -1230,7 +1397,7 @@
       "description": "Emitted when a certificate is created for a user.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CertificateData",
@@ -1289,7 +1456,7 @@
       "description": "Emitted when a program certificate is awarded to a learner.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ProgramCertificateData",
@@ -1338,7 +1505,7 @@
       "description": "Emitted when the user's certificate changes.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CertificateData",
@@ -1397,7 +1564,7 @@
       "description": "Emitted when a certificate is revoked from a user.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.566Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CertificateData",
@@ -1456,7 +1623,7 @@
       "description": "Emit when a program certificate is revoked from a learner.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ProgramCertificateData",
@@ -1505,7 +1672,7 @@
       "description": "Emitted when a user's cohort membership changes.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CohortData",
@@ -1539,7 +1706,7 @@
       "description": "Emitted when the configuration for a course's discussions changes in the course. like ``List[DiscussionTopicContext]`` cannot be serialized yet.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseDiscussionConfigurationData",
@@ -1598,7 +1765,7 @@
       "description": "Emitted when a course's persistent grade summary changes for a user.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "PersistentCourseGradeData",
@@ -1657,7 +1824,7 @@
       "description": "Emitted when an XBlock skill is verified.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "XBlockSkillVerificationData",
@@ -1691,7 +1858,7 @@
       "description": "Can be emitted from apps to send user notifications. are not serializable.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "UserNotificationData",
@@ -1740,7 +1907,7 @@
       "description": "Emitted when an exam attempt is submitted by a learner in edx-exams.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ExamAttemptData",
@@ -1784,7 +1951,7 @@
       "description": "Emitted when an exam attempt is marked rejected in edx-exams.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ExamAttemptData",
@@ -1828,7 +1995,7 @@
       "description": "Emitted when an exam attempt is marked verified in edx-exams.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ExamAttemptData",
@@ -1872,7 +2039,7 @@
       "description": "Emitted when a learner's exam attempt errors out in edx-exams.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ExamAttemptData",
@@ -1916,7 +2083,7 @@
       "description": "Emitted when an exam attempt is reset in edx-exams.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "ExamAttemptData",
@@ -1960,7 +2127,7 @@
       "description": "Emitted when a user is given a course access role.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseAccessRoleData",
@@ -1998,7 +2165,7 @@
       "description": "Emitted when a course access role is removed from a user.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "CourseAccessRoleData",
@@ -2036,7 +2203,7 @@
       "description": "Emitted when a new thread is created in a discussion. are not serializable.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "DiscussionThreadData",
@@ -2155,7 +2322,7 @@
       "description": "Emitted when a new response is added to a thread. are not serializable.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.581Z",
       "dataClasses": [
         {
           "name": "DiscussionThreadData",
@@ -2274,7 +2441,7 @@
       "description": "Emitted when a new comment is added to a response. are not serializable.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "DiscussionThreadData",
@@ -2393,7 +2560,7 @@
       "description": "Emitted when a notification is requested for a course. are not serializable.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "CourseNotificationData",
@@ -2442,7 +2609,7 @@
       "description": "Emitted when a user submits an ORA assignment.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.567Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "ORASubmissionData",
@@ -2496,7 +2663,7 @@
       "description": "Emitted when course grade updates.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "CoursePassingStatusData",
@@ -2530,7 +2697,7 @@
       "description": "Emitted when a CCX course grade updates.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "CcxCoursePassingStatusData",
@@ -2554,7 +2721,7 @@
       "description": "Emit when a badge is awarded to a learner.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "BadgeData",
@@ -2588,7 +2755,7 @@
       "description": "Emit when a badge is revoked for a learner,",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "BadgeData",
@@ -2622,7 +2789,7 @@
       "description": "Emitted when an IDV attempt is created.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "VerificationAttemptData",
@@ -2665,7 +2832,7 @@
       "description": "Emitted when an IDV attempt is marked as pending.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "VerificationAttemptData",
@@ -2708,7 +2875,7 @@
       "description": "Emitted when an IDV attempt is approved.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "VerificationAttemptData",
@@ -2751,7 +2918,7 @@
       "description": "Emitted when an IDV attempt is denied.",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "VerificationAttemptData",
@@ -2794,7 +2961,7 @@
       "description": "emitted when an external grader provides a score for a submission",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "ExternalGraderScoreData",
@@ -2858,7 +3025,7 @@
       "description": "emitted when a student accesses learning content via LTI",
       "filePath": "src/openedx_events/learning/signals.py",
       "sourceUrl": "https://github.com/openedx/openedx-events/tree/main/src/openedx_events/learning/signals.py",
-      "lastUpdated": "2026-12-14T17:01:22.568Z",
+      "lastUpdated": "2026-12-15T21:22:43.582Z",
       "dataClasses": [
         {
           "name": "LtiProviderLaunchData",
