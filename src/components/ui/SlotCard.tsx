@@ -10,6 +10,7 @@ export type SlotSummary = {
   description?: string;
   readmePresent?: boolean;
   hasExamples?: boolean;
+  isSynthetic?: boolean;
   /** Component slots link straight to GitHub. */
   external?: boolean;
 };
@@ -27,7 +28,12 @@ export default function SlotCard({ slot }: { slot: SlotSummary }) {
         </h3>
         {slot.slotId && <code className="d-block x-small text-break mb-2">{slot.slotId}</code>}
         <div className="d-flex flex-wrap mb-2" style={{ gap: '0.25rem' }}>
-          {!slot.readmePresent && (
+          {slot.isSynthetic && (
+            <Badge variant="warning" className="d-inline-flex align-items-center">
+              <Icon src={Warning} size="xs" className="mr-1" /> Auto-generated (no README)
+            </Badge>
+          )}
+          {!slot.readmePresent && !slot.isSynthetic && (
             <Badge variant="danger" className="d-inline-flex align-items-center">
               <Icon src={Close} size="xs" className="mr-1" /> README missing
             </Badge>

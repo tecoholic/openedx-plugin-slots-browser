@@ -28,6 +28,7 @@ const toSummary = (slot: any): SlotSummary => ({
   description: slot.description,
   readmePresent: slot.readmePresent,
   hasExamples: slot.hasExamples,
+  isSynthetic: Boolean(slot.isSynthetic),
   external: false,
 });
 ---

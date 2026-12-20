@@ -28,6 +28,7 @@ export interface FrontendSlot {
   lastUpdated: string;
   readmePresent: boolean;
   hasExamples: boolean;
+  isSynthetic?: boolean;
 }
 
 export interface FrontendSlotsData {

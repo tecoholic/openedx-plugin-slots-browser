@@ -99,7 +99,7 @@ if (showFilters) {
           label: slot.id,
           href: withBasePath(basePath, `/frontend-slots/${slot.appId}/${slot.id}`),
           active: slot.appId === currentFrontendAppId && slot.id === currentFrontendSlotId,
-          warning: slot.readmePresent ? undefined : 'README missing',
+          warning: slot.readmePresent || slot.isSynthetic ? undefined : 'README missing',
         })),
     }));
 } else {

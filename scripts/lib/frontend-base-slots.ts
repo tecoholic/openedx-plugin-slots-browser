@@ -412,6 +412,37 @@ export function buildBaseSlotReadme(opts: {
   return lines.join('\n');
 }
 
+export function buildBaseSlotEntry(opts: {
+  displayName: string;
+  slot: RenderedBaseSlot;
+  defaultWidgets: DefaultBaseWidget[];
+  sourceUrl: string;
+  lastUpdated: string;
+}): FrontendSlot {
+  const { displayName, slot, defaultWidgets, sourceUrl, lastUpdated } = opts;
+  const readmeContent = buildBaseSlotReadme({
+    displayName,
+    slot,
+    defaultWidgets,
+    sourceUrl,
+  });
+
+  return {
+    id: displayName,
+    appId: 'frontend-base',
+    appName: 'Base slots',
+    slotId: slot.slotId,
+    filePath: slot.filePath,
+    description: extractDescription(readmeContent),
+    readmeContent,
+    sourceUrl,
+    lastUpdated,
+    readmePresent: false,
+    hasExamples: false,
+    isSynthetic: true,
+  };
+}
+
 function filePreferenceScore(filePath: string): number {
   if (/(?:Shell|Header|Footer|Layout)\.tsx$/i.test(filePath)) return 2;
   return 1;
@@ -508,26 +539,15 @@ export async function collectFrontendBaseSlots(opts?: {
 
     const sourceUrl = `${repoUrl}/blob/${ref}/${slot.filePath}#L${slot.line}`;
     const defaultWidgets = widgetsBySlotId.get(slot.slotId) ?? [];
-    const readmeContent = buildBaseSlotReadme({
-      displayName,
-      slot,
-      defaultWidgets,
-      sourceUrl,
-    });
-
-    slots.push({
-      id: displayName,
-      appId: 'frontend-base',
-      appName: 'Base slots',
-      slotId: slot.slotId,
-      filePath: slot.filePath,
-      description: extractDescription(readmeContent),
-      readmeContent,
-      sourceUrl,
-      lastUpdated: now,
-      readmePresent: true,
-      hasExamples: true,
-    });
+    slots.push(
+      buildBaseSlotEntry({
+        displayName,
+        slot,
+        defaultWidgets,
+        sourceUrl,
+        lastUpdated: now,
+      })
+    );
   }
 
   slots.sort((a, b) => a.id.localeCompare(b.id));

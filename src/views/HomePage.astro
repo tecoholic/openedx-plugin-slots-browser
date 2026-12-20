@@ -18,8 +18,12 @@ const eventCount = eventsData.events.length;
 const lastUpdated = pluginData.lastUpdated;
 const documentedCount = pluginData.pluginSlots.filter((slot) => slot.readmePresent).length;
 const examplesCount = pluginData.pluginSlots.filter((slot) => slot.hasExamples).length;
-const frontendDocumentedCount = frontendSlotsData.frontendSlots.filter((slot) => slot.readmePresent).length;
-const frontendExamplesCount = frontendSlotsData.frontendSlots.filter((slot) => slot.hasExamples).length;
+const frontendDocumentedCount = frontendSlotsData.frontendSlots.filter(
+  (slot) => slot.readmePresent && !slot.isSynthetic,
+).length;
+const frontendExamplesCount = frontendSlotsData.frontendSlots.filter(
+  (slot) => slot.hasExamples && !slot.isSynthetic,
+).length;
 const filterDomains = new Set(filtersData.filters.map((filter) => filter.category)).size;
 const eventNamespaces = new Set(eventsData.events.map((event) => event.namespace)).size;
 const releaseGrowthData = getReleaseGrowthData();

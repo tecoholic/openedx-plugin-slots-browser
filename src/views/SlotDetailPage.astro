@@ -5,6 +5,7 @@ import { highlightCodeAsync } from '../utils/highlighter';
 import PageHeading from '../components/ui/PageHeading';
 import SectionCard from '../components/ui/SectionCard';
 import SlotReadmeMissing from '../components/ui/SlotReadmeMissing';
+import SlotSyntheticBanner from '../components/ui/SlotSyntheticBanner';
 import { withBasePath } from '../lib/paths';
 
 interface Props {
@@ -36,9 +37,10 @@ const rootLabel = isFrontend ? 'Frontend Slots' : 'MFEs';
 const rootPath = isFrontend ? '/frontend-slots' : '/mfes';
 const appPath = isFrontend ? `/frontend-slots/${appId}` : `/mfes/${appId}`;
 
-const hasReadme = Boolean(slot.readmePresent && slot.readmeContent);
+const isSynthetic = Boolean(slot.isSynthetic);
+const hasDocs = Boolean((slot.readmePresent || isSynthetic) && slot.readmeContent);
 let readmeHtml = '';
-if (hasReadme) {
+if (hasDocs) {
   readmeHtml = await markdownToHtml(slot.readmeContent, slot.sourceUrl);
 }
 
@@ -123,7 +125,7 @@ function decodeHtml(html: string): string {
   currentFrontendSlotId={isFrontend ? slot.id : undefined}
 >
   <PageHeading
-    title={hasReadme ? undefined : slot.id}
+    title={hasDocs ? undefined : slot.id}
     breadcrumbs={[
       { label: rootLabel, href: withBasePath(basePath, rootPath) },
       { label: appName, href: withBasePath(basePath, appPath) },
@@ -131,7 +133,8 @@ function decodeHtml(html: string): string {
     ]}
     action={{ href: slot.sourceUrl, label: 'View on GitHub' }}
   />
-  {hasReadme ? (
+  {isSynthetic && <SlotSyntheticBanner sourceUrl={slot.sourceUrl} filePath={slot.filePath} />}
+  {hasDocs ? (
     <SectionCard className="readme-content">
       <Fragment set:html={readmeHtml} />
     </SectionCard>

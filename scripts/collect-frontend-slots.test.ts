@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { extractSlotId } from './collect-frontend-slots.js';
 import { extractDescription } from './collect-plugins.js';
 import {
+  buildBaseSlotEntry,
   buildBaseSlotReadme,
   extractDefaultWidgetsFromSource,
   extractRenderedSlotsFromSource,
@@ -171,4 +172,36 @@ test('buildBaseSlotReadme generates README compatible with slotId, description, 
   assert.match(readme, /^#+\s+examples?/im);
   assert.match(readme, /org\.openedx\.frontend\.widget\.header\.desktopLogo\.v1/);
   assert.match(readme, /WidgetOperationTypes\.REPLACE/);
+});
+
+test('buildBaseSlotEntry marks synthesized frontend-base slots as synthetic without upstream README or examples', () => {
+  const entry = buildBaseSlotEntry({
+    displayName: 'HeaderDesktopLeftSlot',
+    slot: {
+      slotId: 'org.openedx.frontend.slot.header.desktopLeft.v1',
+      filePath: 'shell/header/desktop/DesktopLayout.tsx',
+      line: 19,
+    },
+    defaultWidgets: [
+      {
+        slotId: 'org.openedx.frontend.slot.header.desktopLeft.v1',
+        widgetId: 'org.openedx.frontend.widget.header.desktopLogo.v1',
+        op: 'APPEND',
+        target: '<Logo />',
+        filePath: 'shell/header/app.tsx',
+      },
+    ],
+    sourceUrl: 'https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/DesktopLayout.tsx#L19',
+    lastUpdated: '2026-12-20T00:00:00.000Z',
+  });
+
+  assert.equal(entry.id, 'HeaderDesktopLeftSlot');
+  assert.equal(entry.appId, 'frontend-base');
+  assert.equal(entry.appName, 'Base slots');
+  assert.equal(entry.readmePresent, false);
+  assert.equal(entry.hasExamples, false);
+  assert.equal(entry.isSynthetic, true);
+  assert.ok(entry.readmeContent);
+  assert.equal(extractSlotId(entry.readmeContent), 'org.openedx.frontend.slot.header.desktopLeft.v1');
+  assert.match(entry.readmeContent, /org\.openedx\.frontend\.widget\.header\.desktopLogo\.v1/);
 });

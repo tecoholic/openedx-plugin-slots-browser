@@ -1076,8 +1076,9 @@
       "readmeContent": "# Content Main Slot\n\n### Slot ID: `org.openedx.frontend.slot.content.main.v1`\n\n## Description\n\nMain page content region rendered inside the shell #main-content container.\n\nUses DefaultMain (React Router Outlet) as its default layout.\n\n**Default Layout:** `DefaultMain`\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/DefaultLayout.tsx#L13`](https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L13)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.content.main.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L13",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopCenterLink1Slot",
@@ -1089,8 +1090,9 @@
       "readmeContent": "# Footer Desktop Center Link 1 Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopCenterLink1.v1`\n\n## Description\n\nFirst link column inside the footer center links region, using the LabeledLinkColumn layout.\n\n**Default Layout:** `LabeledLinkColumn`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/app.tsx#L26`](https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L26)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLink1.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L26",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopCenterLink2Slot",
@@ -1102,8 +1104,9 @@
       "readmeContent": "# Footer Desktop Center Link 2 Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopCenterLink2.v1`\n\n## Description\n\nSecond link column inside the footer center links region, using the LabeledLinkColumn layout.\n\n**Default Layout:** `LabeledLinkColumn`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/app.tsx#L34`](https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L34)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLink2.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L34",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopCenterLink3Slot",
@@ -1115,8 +1118,9 @@
       "readmeContent": "# Footer Desktop Center Link 3 Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopCenterLink3.v1`\n\n## Description\n\nThird link column inside the footer center links region, using the LabeledLinkColumn layout.\n\n**Default Layout:** `LabeledLinkColumn`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/app.tsx#L42`](https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L42)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLink3.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L42",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopCenterLink4Slot",
@@ -1128,8 +1132,9 @@
       "readmeContent": "# Footer Desktop Center Link 4 Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopCenterLink4.v1`\n\n## Description\n\nFourth link column inside the footer center links region, using the LabeledLinkColumn layout.\n\n**Default Layout:** `LabeledLinkColumn`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/app.tsx#L50`](https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L50)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLink4.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/app.tsx#L50",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopCenterLinksSlot",
@@ -1141,8 +1146,9 @@
       "readmeContent": "# Footer Desktop Center Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopCenterLinks.v1`\n\n## Description\n\nCenter link-columns container in DesktopFooterLayout using the CenterLinks layout.\n\nDefaults to four LabeledLinkColumn sub-slots (desktopCenterLink1 through desktopCenterLink4).\n\n**Default Layout:** `CenterLinks`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/DesktopFooterLayout.tsx#L21`](https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L21)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.desktopCenterLink1.v1` (op: `APPEND`, renders: `<Slot />`)\n- `org.openedx.frontend.widget.footer.desktopCenterLink2.v1` (op: `APPEND`, renders: `<Slot />`)\n- `org.openedx.frontend.widget.footer.desktopCenterLink3.v1` (op: `APPEND`, renders: `<Slot />`)\n- `org.openedx.frontend.widget.footer.desktopCenterLink4.v1` (op: `APPEND`, renders: `<Slot />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopCenterLinks.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.desktopCenterLink1.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L21",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopLeftLinksSlot",
@@ -1154,8 +1160,9 @@
       "readmeContent": "# Footer Desktop Left Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopLeftLinks.v1`\n\n## Description\n\nLeft column of DesktopFooterLayout using the LeftLinks layout.\n\nDefaults to the site Logo.\n\n**Default Layout:** `LeftLinks`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/DesktopFooterLayout.tsx#L16`](https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L16)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.desktopLeftLinksLogo.v1` (op: `APPEND`, renders: `<Logo />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopLeftLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopLeftLinks.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.desktopLeftLinksLogo.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L16",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopLegalNoticesSlot",
@@ -1167,8 +1174,9 @@
       "readmeContent": "# Footer Desktop Legal Notices Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopLegalNotices.v1`\n\n## Description\n\nLegal notices area beneath the footer center links using the LegalNotices layout.\n\nDefaults to CopyrightNotice.\n\n**Default Layout:** `LegalNotices`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/DesktopFooterLayout.tsx#L22`](https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L22)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.desktopCopyrightNotice.v1` (op: `APPEND`, renders: `<CopyrightNotice />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopLegalNotices.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopLegalNotices.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.desktopCopyrightNotice.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L22",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopRightLinksSlot",
@@ -1180,8 +1188,9 @@
       "readmeContent": "# Footer Desktop Right Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopRightLinks.v1`\n\n## Description\n\nRight column of DesktopFooterLayout above the PoweredBy badge using the RightLinks layout.\n\nDefaults to LanguageMenu.\n\n**Default Layout:** `RightLinks`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/DesktopFooterLayout.tsx#L27`](https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L27)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.desktopRightLinksLanguageMenu.v1` (op: `APPEND`, renders: `LanguageMenu`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopRightLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopRightLinks.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.desktopRightLinksLanguageMenu.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L27",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopSlot",
@@ -1193,8 +1202,9 @@
       "readmeContent": "# Footer Desktop Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktop.v1`\n\n## Description\n\nTop-level footer replacement seam rendered by Footer.\n\nRegistered with DesktopFooterLayout by default (ADR 0016) so operators can replace the entire footer via a single widget or layout operation.\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/Footer.tsx#L4`](https://github.com/openedx/frontend-base/blob/main/shell/footer/Footer.tsx#L4)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.desktopLayout.v1` (op: `APPEND`, renders: `DesktopFooterLayout`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktop.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktop.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.desktopLayout.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/Footer.tsx#L4",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterDesktopTopSlot",
@@ -1206,8 +1216,9 @@
       "readmeContent": "# Footer Desktop Top Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.desktopTop.v1`\n\n## Description\n\nTop band of DesktopFooterLayout, rendered using the RevealLinks collapsible layout.\n\n**Default Layout:** `RevealLinks`\n\n**Area:** Footer (`@openedx/frontend-base`)\n\n**Source:** [`shell/footer/DesktopFooterLayout.tsx#L12`](https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L12)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.desktopTop.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/footer/DesktopFooterLayout.tsx#L12",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "FooterMainSlot",
@@ -1219,8 +1230,9 @@
       "readmeContent": "# Footer Main Slot\n\n### Slot ID: `org.openedx.frontend.slot.footer.main.v1`\n\n## Description\n\nTop-level footer region in DefaultLayout.\n\nRenders the Footer widget by default when the active route is not marked chromeless via providesChromelessRolesId.\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/DefaultLayout.tsx#L16`](https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L16)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.footer.main.v1` (op: `APPEND`, renders: `Footer`, condition: `callback: isChromeVisible`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.main.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.footer.main.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.footer.main.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L16",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderAnonymousMenuSlot",
@@ -1232,8 +1244,9 @@
       "readmeContent": "# Header Anonymous Menu Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.anonymousMenu.v1`\n\n## Description\n\nActions shown in the header for unauthenticated visitors.\n\nDefaults to Register and Sign In buttons.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/anonymous-menu/AnonymousMenu.tsx#L11`](https://github.com/openedx/frontend-base/blob/main/shell/header/anonymous-menu/AnonymousMenu.tsx#L11)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.anonymousMenuRegister.v1` (op: `APPEND`, renders: `RegisterButton`)\n- `org.openedx.frontend.widget.header.anonymousMenuLogin.v1` (op: `APPEND`, renders: `LoginButton`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.anonymousMenu.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.anonymousMenu.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.anonymousMenuRegister.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/anonymous-menu/AnonymousMenu.tsx#L11",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderAuthenticatedMenuSlot",
@@ -1245,8 +1258,9 @@
       "readmeContent": "# Header Authenticated Menu Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.authenticatedMenu.v1`\n\n## Description\n\nMenu items inside the authenticated user avatar dropdown menu.\n\nDefaults to Profile, Account, and Sign Out links.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/AuthenticatedMenu.tsx#L28`](https://github.com/openedx/frontend-base/blob/main/shell/header/AuthenticatedMenu.tsx#L28)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.desktopAuthenticatedMenuProfile.v1` (op: `APPEND`, renders: `<ProfileLinkMenuItem />`)\n- `org.openedx.frontend.widget.header.desktopAuthenticatedMenuAccount.v1` (op: `APPEND`, renders: `<LinkMenuItem />`)\n- `org.openedx.frontend.widget.header.desktopAuthenticatedMenuLogout.v1` (op: `APPEND`, renders: `<LinkMenuItem />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.authenticatedMenu.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.authenticatedMenu.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.desktopAuthenticatedMenuProfile.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/AuthenticatedMenu.tsx#L28",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderCourseNavigationBarExtraContentSlot",
@@ -1258,8 +1272,9 @@
       "readmeContent": "# Header Course Navigation Bar Extra Content Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.courseNavigationBar.extraContent.v1`\n\n## Description\n\nExtra content slot positioned alongside the course tabs inside CourseTabsNavigation.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/course-bar/navigation/CourseTabsNavigation.tsx#L82`](https://github.com/openedx/frontend-base/blob/main/shell/header/course-bar/navigation/CourseTabsNavigation.tsx#L82)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.courseNavigationBar.extraContent.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/course-bar/navigation/CourseTabsNavigation.tsx#L82",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderCourseNavigationBarSlot",
@@ -1271,8 +1286,9 @@
       "readmeContent": "# Header Course Navigation Bar Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.courseNavigationBar.v1`\n\n## Description\n\nCourse tabs navigation bar rendered beneath the header on course routes.\n\nRenders CourseTabsNavigation by default when the active route matches a course-bar route.\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/DefaultLayout.tsx#L10`](https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L10)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.courseNavigationBar.v1` (op: `APPEND`, renders: `CourseTabsNavigation`, condition: `callback: () => isCourseBarRoute()`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.courseNavigationBar.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.courseNavigationBar.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.courseNavigationBar.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L10",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderDesktopLeftSlot",
@@ -1284,8 +1300,9 @@
       "readmeContent": "# Header Desktop Left Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.desktopLeft.v1`\n\n## Description\n\nLeft side of the desktop header bar.\n\nDefaults to the site Logo followed by PrimaryNavLinks.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/desktop/DesktopLayout.tsx#L19`](https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/DesktopLayout.tsx#L19)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.desktopLogo.v1` (op: `APPEND`, renders: `<Logo />`)\n- `org.openedx.frontend.widget.header.desktopPrimaryLinks.v1` (op: `APPEND`, renders: `PrimaryNavLinks`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktopLeft.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktopLeft.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.desktopLogo.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/DesktopLayout.tsx#L19",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderDesktopRightSlot",
@@ -1297,8 +1314,9 @@
       "readmeContent": "# Header Desktop Right Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.desktopRight.v1`\n\n## Description\n\nRight side of the desktop header bar.\n\nDefaults to SecondaryNavLinks, AuthenticatedMenu (when authenticated), AnonymousMenu (when unauthenticated), and LanguageMenu.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/desktop/DesktopLayout.tsx#L22`](https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/DesktopLayout.tsx#L22)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.desktopSecondaryLinks.v1` (op: `APPEND`, renders: `SecondaryNavLinks`)\n- `org.openedx.frontend.widget.header.desktopAuthenticatedMenu.v1` (op: `APPEND`, renders: `<AuthenticatedMenu />`, condition: `authenticated: true`)\n- `org.openedx.frontend.widget.header.desktopAnonymousMenu.v1` (op: `APPEND`, renders: `<AnonymousMenu />`, condition: `authenticated: false`)\n- `org.openedx.frontend.widget.header.desktopLanguageMenu.v1` (op: `APPEND`, renders: `LanguageMenu`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktopRight.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktopRight.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.desktopSecondaryLinks.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/DesktopLayout.tsx#L22",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderDesktopSlot",
@@ -1310,8 +1328,9 @@
       "readmeContent": "# Header Desktop Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.desktop.v1`\n\n## Description\n\nTop-level desktop header replacement seam rendered inside <header><nav>.\n\nRegistered with DesktopLayout by default so operators can replace the entire desktop header via a single widget or layout operation.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/Header.tsx#L10`](https://github.com/openedx/frontend-base/blob/main/shell/header/Header.tsx#L10)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.desktopLayout.v1` (op: `APPEND`, renders: `DesktopLayout`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktop.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.desktop.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.desktopLayout.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/Header.tsx#L10",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMainSlot",
@@ -1323,8 +1342,9 @@
       "readmeContent": "# Header Main Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.main.v1`\n\n## Description\n\nTop-level header region in DefaultLayout.\n\nRenders the Header widget by default when the active route is not marked chromeless via providesChromelessRolesId.\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/DefaultLayout.tsx#L8`](https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L8)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.main.v1` (op: `APPEND`, renders: `Header`, condition: `callback: isChromeVisible`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.main.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.main.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.main.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L8",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMasqueradeBarSlot",
@@ -1336,8 +1356,9 @@
       "readmeContent": "# Header Masquerade Bar Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.masqueradeBar.v1`\n\n## Description\n\nStaff masquerade banner region rendered beneath the main header.\n\nShown on course-bar masquerade routes for authenticated users.\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/DefaultLayout.tsx#L9`](https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L9)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.masqueradeBar.v1` (op: `APPEND`, renders: `MasqueradeBar`, condition: `authenticated: true, callback: () => isCourseBarMasqueradeRoute()`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.masqueradeBar.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.masqueradeBar.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.masqueradeBar.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/DefaultLayout.tsx#L9",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMobileCenterSlot",
@@ -1349,8 +1370,9 @@
       "readmeContent": "# Header Mobile Center Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.mobileCenter.v1`\n\n## Description\n\nCenter section of the mobile header bar.\n\nDefaults to the site Logo.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/mobile/MobileLayout.tsx#L34`](https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L34)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.mobileLogo.v1` (op: `APPEND`, renders: `<Logo />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileCenter.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileCenter.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.mobileLogo.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L34",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMobileLeftSlot",
@@ -1362,8 +1384,9 @@
       "readmeContent": "# Header Mobile Left Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.mobileLeft.v1`\n\n## Description\n\nLeft section of the mobile header bar, next to the mobile menu toggle button.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/mobile/MobileLayout.tsx#L31`](https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L31)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileLeft.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L31",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMobileMenuLinksSlot",
@@ -1375,8 +1398,9 @@
       "readmeContent": "# Header Mobile Menu Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.mobileMenuLinks.v1`\n\n## Description\n\nCollapsible vertical navigation menu links shown when the mobile header menu is opened.\n\nDefaults to prepending LanguageMenuCollapsible on extra-small screens.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/mobile/MobileLayout.tsx#L50`](https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L50)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.mobileMenuLanguage.v1` (op: `PREPEND`, renders: `<LanguageMenuCollapsible />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileMenuLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileMenuLinks.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.mobileMenuLanguage.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L50",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMobileRightSlot",
@@ -1388,8 +1412,9 @@
       "readmeContent": "# Header Mobile Right Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.mobileRight.v1`\n\n## Description\n\nRight section of the mobile header bar.\n\nDefaults to AuthenticatedMenu (when authenticated), AnonymousMenu (when unauthenticated), and LanguageMenu on sm+ viewports.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/mobile/MobileLayout.tsx#L37`](https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L37)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.mobileAuthenticatedMenu.v1` (op: `APPEND`, renders: `<AuthenticatedMenu />`, condition: `authenticated: true`)\n- `org.openedx.frontend.widget.header.mobileAnonymousMenu.v1` (op: `APPEND`, renders: `<AnonymousMenu />`, condition: `authenticated: false`)\n- `org.openedx.frontend.widget.header.mobileLanguageMenu.v1` (op: `APPEND`, renders: `<LanguageMenu />`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileRight.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobileRight.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.mobileAuthenticatedMenu.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/mobile/MobileLayout.tsx#L37",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderMobileSlot",
@@ -1401,8 +1426,9 @@
       "readmeContent": "# Header Mobile Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.mobile.v1`\n\n## Description\n\nTop-level mobile header replacement seam rendered inside <header><nav>.\n\nRegistered with MobileLayout by default so operators can replace the entire mobile header cleanly.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/Header.tsx#L11`](https://github.com/openedx/frontend-base/blob/main/shell/header/Header.tsx#L11)\n\n## Default Widgets\n\n- `org.openedx.frontend.widget.header.mobileLayout.v1` (op: `APPEND`, renders: `MobileLayout`)\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobile.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```\n\n### Replace a default widget\n\nUse `WidgetOperationTypes.REPLACE` with `targetId` to swap out the built-in widget:\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst CustomReplacement = () => <div>Custom replacement</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.mobile.v1',\n      id: 'org.example.widget.replacement.v1',\n      targetId: 'org.openedx.frontend.widget.header.mobileLayout.v1',\n      op: WidgetOperationTypes.REPLACE,\n      component: CustomReplacement,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/Header.tsx#L11",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderPrimaryLinksSlot",
@@ -1414,8 +1440,9 @@
       "readmeContent": "# Header Primary Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.primaryLinks.v1`\n\n## Description\n\nPrimary navigation links rendered inside PrimaryNavLinks on the left side of the desktop header.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/desktop/PrimaryNavLinks.tsx#L7`](https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/PrimaryNavLinks.tsx#L7)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.primaryLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/PrimaryNavLinks.tsx#L7",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "HeaderSecondaryLinksSlot",
@@ -1427,8 +1454,9 @@
       "readmeContent": "# Header Secondary Links Slot\n\n### Slot ID: `org.openedx.frontend.slot.header.secondaryLinks.v1`\n\n## Description\n\nSecondary navigation links rendered inside SecondaryNavLinks on the right side of the desktop header.\n\nCommonly targeted by utility links such as the Help button via helpButtonSlotOperation.\n\n**Area:** Header (`@openedx/frontend-base`)\n\n**Source:** [`shell/header/desktop/SecondaryNavLinks.tsx#L7`](https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/SecondaryNavLinks.tsx#L7)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.header.secondaryLinks.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/header/desktop/SecondaryNavLinks.tsx#L7",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     },
     {
       "id": "LayoutMainSlot",
@@ -1440,8 +1468,9 @@
       "readmeContent": "# Layout Main Slot\n\n### Slot ID: `org.openedx.frontend.slot.layout.main.v1`\n\n## Description\n\nTop-level page layout slot rendered inside SiteProvider.\n\nUses DefaultLayout by default to compose the header, masquerade bar, course navigation bar, main content, and footer.\n\n**Default Layout:** `DefaultLayout`\n\n**Area:** Layout (`@openedx/frontend-base`)\n\n**Source:** [`shell/Shell.tsx#L15`](https://github.com/openedx/frontend-base/blob/main/shell/Shell.tsx#L15)\n\n## Default Widgets\n\nNone (empty by default).\n\n## Examples\n\n### Append a custom widget\n\nAdd a widget targeting this slot in your site configuration (`site.config.tsx`):\n\n```tsx\nimport { SiteConfig, WidgetOperationTypes } from '@openedx/frontend-base';\n\nconst MyWidget = () => <div>Custom content</div>;\n\nconst siteConfig: Partial<SiteConfig> = {\n  slots: [\n    {\n      slotId: 'org.openedx.frontend.slot.layout.main.v1',\n      id: 'org.example.widget.custom.v1',\n      op: WidgetOperationTypes.APPEND,\n      component: MyWidget,\n    },\n  ],\n};\n```",
       "sourceUrl": "https://github.com/openedx/frontend-base/blob/main/shell/Shell.tsx#L15",
       "lastUpdated": "2026-12-20T07:45:43.189Z",
-      "readmePresent": true,
-      "hasExamples": true
+      "readmePresent": false,
+      "hasExamples": false,
+      "isSynthetic": true
     }
   ]
 }
