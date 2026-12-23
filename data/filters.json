@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T08:37:41.294Z",
+  "lastUpdated": "2026-12-23T08:30:49.136Z",
   "filters": [
     {
       "id": "AccountActivationEmailContextGenerated",
@@ -34,7 +34,7 @@
         "path": "common/djangoapps/student/views/management.py",
         "function": "compose_activation_email"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "LoginAltRedirectURLRequested",
@@ -69,7 +69,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/login.py",
         "function": "login_user"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "LoginFormGenerated",
@@ -104,7 +104,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/login_form.py",
         "function": "get_login_session_form"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "LogistrationViewContextGenerated",
@@ -134,7 +134,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/login_form.py",
         "function": "login_and_registration_form"
       },
-      "lastUpdated": "2026-12-22T08:37:40.681Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "LogistrationViewRenderCompleted",
@@ -169,7 +169,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/login_form.py",
         "function": "login_and_registration_form"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "AuthnMFEContextGenerated",
@@ -208,7 +208,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/utils.py",
         "function": "get_mfe_context"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "RegistrationFormGenerated",
@@ -243,7 +243,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/registration_form.py",
         "function": "RegistrationFormFactory.get_registration_form"
       },
-      "lastUpdated": "2026-12-22T08:37:40.682Z"
+      "lastUpdated": "2026-12-23T08:30:48.692Z"
     },
     {
       "id": "LMSPageURLRequested",
@@ -282,7 +282,7 @@
         "path": "cms/djangoapps/contentstore/asset_storage_handler.py",
         "function": "get_asset_json"
       },
-      "lastUpdated": "2026-12-22T08:37:40.852Z"
+      "lastUpdated": "2026-12-23T08:30:48.820Z"
     },
     {
       "id": "AccountSettingsReadOnlyFieldsRequested",
@@ -321,7 +321,7 @@
         "path": "openedx/core/djangoapps/user_api/accounts/api.py",
         "function": "_validate_read_only_fields"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "CertificateCreationRequested",
@@ -401,7 +401,7 @@
         "path": "lms/djangoapps/certificates/generated_certificate.py",
         "function": "_generate_certificate_task"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CertificateRenderStarted",
@@ -453,7 +453,7 @@
         "path": "lms/djangoapps/certificates/views/webview.py",
         "function": "render_html_view"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CohortAssignmentRequested",
@@ -497,7 +497,7 @@
         "path": "openedx/core/djangoapps/course_groups/models.py",
         "function": "assign"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CohortChangeRequested",
@@ -541,7 +541,7 @@
         "path": "openedx/core/djangoapps/course_groups/models.py",
         "function": "assign"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CourseAboutPageURLRequested",
@@ -580,7 +580,7 @@
         "path": "common/djangoapps/util/course.py",
         "function": "get_link_for_about_page"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "CourseAboutRenderStarted",
@@ -632,7 +632,7 @@
         "path": "lms/djangoapps/courseware/views/views.py",
         "function": "course_about"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CourseEnrollmentQuerysetRequested",
@@ -662,7 +662,7 @@
           "description": "Raise to prevent the course enrollment queryset request to continue."
         }
       ],
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CourseModePriceRequested",
@@ -697,7 +697,7 @@
         "path": "common/djangoapps/course_modes/views.py",
         "function": "ChooseModeView.get"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "CourseEnrollmentStarted",
@@ -750,7 +750,7 @@
         "path": "common/djangoapps/student/models/course_enrollment.py",
         "function": "enroll"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CourseEnrollmentViewStarted",
@@ -803,7 +803,7 @@
         "path": "openedx/core/djangoapps/enrollments/views.py",
         "function": "EnrollmentListView.post"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CourseHomeUrlCreationStarted",
@@ -842,7 +842,7 @@
         "path": "openedx/features/course_experience/__init__.py",
         "function": "course_home_url"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "CourseStartDateValidationFailed",
@@ -882,7 +882,7 @@
         "path": "lms/djangoapps/courseware/access_utils.py",
         "function": "check_start_date"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "CourseUnenrollmentStarted",
@@ -917,7 +917,7 @@
         "path": "common/djangoapps/student/models/course_enrollment.py",
         "function": "unenroll"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "CoursewareAccessChecksRequested",
@@ -946,7 +946,7 @@
         "path": "lms/djangoapps/courseware/courses.py",
         "function": "check_course_access"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "CoursewareViewStarted",
@@ -986,7 +986,7 @@
         "path": "lms/djangoapps/courseware/decorators.py",
         "function": "courseware_view_hooks"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "DashboardRenderStarted",
@@ -1038,7 +1038,7 @@
         "path": "common/djangoapps/student/views/dashboard.py",
         "function": "student_dashboard"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "DiscountEligibilityCheckRequested",
@@ -1090,7 +1090,7 @@
         "path": "openedx/features/discounts/applicability.py",
         "function": "can_receive_discount,"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "GradeEventContextRequested",
@@ -1138,7 +1138,7 @@
         "path": "lms/djangoapps/grades/events.py",
         "function": "course_grade_passed_first_time"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.018Z"
     },
     {
       "id": "CourseRunAPIRenderStarted",
@@ -1168,7 +1168,7 @@
         "path": "lms/djangoapps/learner_home/serializers.py",
         "function": "CourseRunSerializer.to_representation"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "CourseEnrollmentAPIRenderStarted",
@@ -1207,7 +1207,7 @@
         "path": "lms/djangoapps/learner_home/serializers.py",
         "function": "EnrollmentSerializer.to_representation"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "IDVPageURLRequested",
@@ -1237,7 +1237,7 @@
         "path": "lms/djangoapps/verify_student/services.py",
         "function": "XBlockVerificationService.get_verify_location"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "InstructorDashboardRenderStarted",
@@ -1289,7 +1289,7 @@
         "path": "lms/djangoapps/instructor/views/instructor_dashboard.py",
         "function": "instructor_dashboard_2"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "InstructorDashboardTabsRequested",
@@ -1342,7 +1342,7 @@
         "path": "lms/djangoapps/instructor/views/serializers_v2.py",
         "function": "CourseInformationSerializerV2.get_tabs"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "ORASubmissionViewRenderStarted",
@@ -1386,7 +1386,7 @@
         "path": "openassessment/xblock/ui_mixins/legacy/views/submission.py",
         "function": "render_submission"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "ScheduleQuerySetRequested",
@@ -1416,7 +1416,7 @@
         "path": "openedx/core/djangoapps/schedules/resolvers.py",
         "function": "BinnedSchedulesBaseResolver.get_schedules_with_target_date_by_bin_and_orgs"
       },
-      "lastUpdated": "2026-12-22T08:37:41.149Z"
+      "lastUpdated": "2026-12-23T08:30:49.017Z"
     },
     {
       "id": "StudentLoginRequested",
@@ -1451,7 +1451,7 @@
         "path": "openedx/core/djangoapps/user_authn/views/login.py",
         "function": "login_user"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "AccountSettingsRenderStarted",
@@ -1503,7 +1503,7 @@
         "path": "openedx/core/djangoapps/user_api/accounts/settings_views.py",
         "function": "account_settings"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "SupportContactContextRequested",
@@ -1533,7 +1533,7 @@
         "path": "lms/djangoapps/support/views/contact_us.py",
         "function": "ContactUsView.get"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.019Z"
     },
     {
       "id": "SupportEnrollmentDataRequested",
@@ -1572,7 +1572,7 @@
         "path": "lms/djangoapps/support/views/enrollments.py",
         "function": "EnrollmentSupportListView.get"
       },
-      "lastUpdated": "2026-12-22T08:37:41.150Z"
+      "lastUpdated": "2026-12-23T08:30:49.019Z"
     },
     {
       "id": "VerticalBlockChildRenderStarted",
@@ -1616,7 +1616,7 @@
         "path": "xmodule/vertical_block.py",
         "function": "VerticalBlock._student_or_public_view"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "VerticalBlockRenderCompleted",
@@ -1678,7 +1678,7 @@
         "path": "xmodule/vertical_block.py",
         "function": "VerticalBlock._student_or_public_view"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "RenderXBlockStarted",
@@ -1726,7 +1726,7 @@
         "path": "lms/djangoapps/courseware/views/views.py",
         "function": "render_xblock"
       },
-      "lastUpdated": "2026-12-22T08:37:41.148Z"
+      "lastUpdated": "2026-12-23T08:30:49.016Z"
     },
     {
       "id": "ManagementCommandContextmanagerRequested",
@@ -1761,7 +1761,7 @@
         "path": "manage.py",
         "function": "__main__"
       },
-      "lastUpdated": "2026-12-22T08:37:41.294Z"
+      "lastUpdated": "2026-12-23T08:30:49.136Z"
     }
   ],
   "categories": [
